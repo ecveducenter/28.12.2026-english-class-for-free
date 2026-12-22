@@ -315,6 +315,9 @@
         </form>
 
         <p id="authMessage" class="mt-3 min-h-5 text-center text-xs font-semibold text-red-600"></p>
+        <button id="sendGmailBtn" type="button" onclick="ecvSendLastDataToGmail()" class="hidden w-full mt-2 rounded-xl border border-brand-green/30 bg-brand-greenSoft text-brand-green py-2.5 text-xs font-bold">
+          <i class="fa-solid fa-envelope mr-1.5"></i>Gửi dữ liệu qua Gmail
+        </button>
       </div>
     </div>
   </div>
@@ -1574,23 +1577,38 @@
           })
         });
         if (!response.ok) throw new Error('Email submission failed');
+        ecvPendingLead = null;
+        const sendButton = document.getElementById('sendGmailBtn');
+        if (sendButton) sendButton.classList.add('hidden');
         return true;
       } catch (_) {
         return false;
       }
     }
 
+    let ecvPendingLead = null;
+
     function ecvOpenEmailDraft(payload) {
+      ecvPendingLead = payload;
+      const sendButton = document.getElementById('sendGmailBtn');
+      if (sendButton) sendButton.classList.remove('hidden');
+
       const fields = Object.entries(payload)
         .filter(([key]) => key !== 'page')
         .map(([key, value]) => `${key}: ${value}`)
-        .join('%0D%0A');
+        .join('\r\n');
       const subject = payload.event === 'registration'
-        ? encodeURIComponent('Dang ky hoc vien moi - ECV Edu Center')
+        ? encodeURIComponent('Đăng ký học viên mới - ECV Edu Center')
         : payload.event === 'student_profile_update'
-          ? encodeURIComponent('Cap nhat ho so hoc vien - ECV Edu Center')
-          : encodeURIComponent('Du lieu tai khoan - ECV Edu Center');
-      window.location.href = `mailto:${ECV_DATA_EMAIL}?subject=${subject}&body=${fields}`;
+          ? encodeURIComponent('Cập nhật hồ sơ học viên - ECV Edu Center')
+          : encodeURIComponent('Dữ liệu tài khoản - ECV Edu Center');
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(ECV_DATA_EMAIL)}&su=${subject}&body=${encodeURIComponent(fields)}`;
+      const popup = window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) window.location.href = `mailto:${ECV_DATA_EMAIL}?subject=${subject}&body=${encodeURIComponent(fields)}`;
+    }
+
+    function ecvSendLastDataToGmail() {
+      if (ecvPendingLead) ecvOpenEmailDraft(ecvPendingLead);
     }
 
     function ecvHideAuth(user) {
@@ -1772,7 +1790,6 @@
           registeredAt: user.createdAt,
           page: location.href
         });
-        ecvHideAuth(user);
         if (!sent) {
           ecvOpenEmailDraft({
             event: 'registration',
@@ -1786,8 +1803,9 @@
             consent: 'Co',
             registeredAt: user.createdAt
           });
-          alert('Trình gửi email đang mở. Hãy nhấn Gửi để chuyển thông tin đăng ký tới ecveducenter@gmail.com.');
+          ecvSetMessage('Đang mở Gmail để gửi dữ liệu về ecveducenter@gmail.com.', false);
         }
+        ecvHideAuth(user);
       });
 
       document.getElementById('profileForm').addEventListener('submit', async e => {
