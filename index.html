@@ -1454,6 +1454,7 @@
           body: JSON.stringify({
             _subject: payload.event === 'registration' ? 'Đăng ký học viên mới - ECV Edu Center' : 'Hoạt động đăng nhập - ECV Edu Center',
             _template: 'table',
+            _captcha: 'false',
             ...payload
           })
         });
@@ -1462,6 +1463,17 @@
       } catch (_) {
         return false;
       }
+    }
+
+    function ecvOpenEmailDraft(payload) {
+      const fields = Object.entries(payload)
+        .filter(([key]) => key !== 'page')
+        .map(([key, value]) => `${key}: ${value}`)
+        .join('%0D%0A');
+      const subject = payload.event === 'registration'
+        ? encodeURIComponent('Dang ky hoc vien moi - ECV Edu Center')
+        : encodeURIComponent('Du lieu tai khoan - ECV Edu Center');
+      window.location.href = `mailto:${ECV_DATA_EMAIL}?subject=${subject}&body=${fields}`;
     }
 
     function ecvHideAuth(user) {
@@ -1526,6 +1538,14 @@
           phone: user.phone,
           resetAt: user.passwordResetAt,
           page: location.href
+        }).then(sent => {
+          if (!sent) ecvOpenEmailDraft({
+            event: 'password_reset',
+            name: user.name,
+            email: user.email,
+            phone: user.phone,
+            resetAt: user.passwordResetAt
+          });
         });
         document.getElementById('resetForm').reset();
         ecvSwitchAuthTab('login');
@@ -1566,7 +1586,17 @@
           page: location.href
         });
         ecvHideAuth(user);
-        ecvSetMessage(sent ? 'Tạo tài khoản thành công.' : 'Tài khoản đã tạo trên thiết bị này.', false);
+        if (!sent) {
+          ecvOpenEmailDraft({
+            event: 'registration',
+            name,
+            email,
+            phone,
+            consent: 'Co',
+            registeredAt: user.createdAt
+          });
+          alert('Trình gửi email đang mở. Hãy nhấn Gửi để chuyển thông tin đăng ký tới ecveducenter@gmail.com.');
+        }
       });
 
       document.getElementById('loginForm').addEventListener('submit', async e => {
@@ -1585,7 +1615,9 @@
 
         const session = { name: user.name, email: user.email, loginAt: new Date().toISOString() };
         localStorage.setItem(ECV_SESSION_KEY, JSON.stringify(session));
-        ecvSendLead({ event: 'login', name: user.name, email: user.email, phone: user.phone, loginAt: session.loginAt, page: location.href });
+        ecvSendLead({ event: 'login', name: user.name, email: user.email, phone: user.phone, loginAt: session.loginAt, page: location.href }).then(sent => {
+          if (!sent) ecvOpenEmailDraft({ event: 'login', name: user.name, email: user.email, phone: user.phone, loginAt: session.loginAt });
+        });
         ecvHideAuth(user);
       });
 
