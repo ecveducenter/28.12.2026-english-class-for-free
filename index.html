@@ -488,6 +488,10 @@
               <i class="fa-solid fa-laptop-code w-4 text-brand-orange"></i>
               <span>Khóa học trên website</span>
             </button>
+            <button type="button" onclick="ecvSendAllRegisteredData(); closeAccountMenu();" class="w-full px-4 py-3 flex items-center gap-3 text-left text-sm font-bold text-brand-green border-t border-brand-line hover:bg-brand-greenSoft">
+              <i class="fa-solid fa-paper-plane w-4"></i>
+              <span>Gửi toàn bộ học viên</span>
+            </button>
             <button type="button" onclick="logoutStudent(); closeAccountMenu();" class="w-full px-4 py-3 flex items-center gap-3 text-left text-sm font-bold text-red-600 border-t border-brand-line hover:bg-red-50">
               <i class="fa-solid fa-right-from-bracket w-4"></i>
               <span>Đăng xuất</span>
@@ -1611,6 +1615,51 @@
       if (ecvPendingLead) ecvOpenEmailDraft(ecvPendingLead);
     }
 
+    async function ecvSendAllRegisteredData() {
+      const users = ecvUsers();
+      const records = Object.values(users).map(({ passwordHash, _passwordHash, ...profile }) => profile);
+
+      if (!records.length) {
+        alert('Chưa có tài khoản học viên nào được đăng ký trong trình duyệt này.');
+        return;
+      }
+
+      const payload = {
+        event: 'registered_students_export',
+        studentCount: String(records.length),
+        students: JSON.stringify(records, null, 2),
+        exportedAt: new Date().toISOString()
+      };
+
+      const sent = await ecvSendLead(payload);
+      if (!sent) ecvOpenEmailDraft(payload);
+      else {
+        localStorage.setItem('ecv_registered_students_sent_v1', JSON.stringify(records));
+        alert(`Đã gửi hồ sơ ${records.length} học viên về ${ECV_DATA_EMAIL}.`);
+      }
+    }
+
+    async function ecvAutoSendUnsyncedRegistrations() {
+      const users = ecvUsers();
+      const records = Object.values(users).map(({ passwordHash, _passwordHash, ...profile }) => profile);
+      if (!records.length) return;
+
+      let previouslySent = [];
+      try { previouslySent = JSON.parse(localStorage.getItem('ecv_registered_students_sent_v1') || '[]'); }
+      catch (_) { previouslySent = []; }
+
+      const unsent = records.filter(record => !previouslySent.some(sent => sent.email === record.email));
+      if (unsent.length) {
+        const payload = {
+          event: 'registered_students_export',
+          studentCount: String(unsent.length),
+          students: JSON.stringify(unsent, null, 2),
+          exportedAt: new Date().toISOString()
+        };
+        await ecvSendLead(payload);
+      }
+    }
+
     function ecvHideAuth(user) {
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('accountName').textContent = user.name || user.email;
@@ -2097,6 +2146,7 @@
       slides = Array.from(document.querySelectorAll('#stage .slide'));
       const steps = [
         ecvInitAuth,
+        ecvAutoSendUnsyncedRegistrations,
         loadBoards,
         renderSlideIndex,
         renderTopics,
