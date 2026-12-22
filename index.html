@@ -163,6 +163,22 @@
       border-color: #1B5E20;
       box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.10);
     }
+    .password-wrap { position: relative; }
+    .password-wrap .auth-field { padding-right: 3rem; }
+    .password-toggle {
+      position: absolute;
+      right: 0.625rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.5rem;
+      color: #475569;
+    }
+    .password-toggle:hover { background: #F1F5F9; color: #1B5E20; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -195,8 +211,16 @@
           </label>
           <label class="block">
             <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu</span>
-            <input id="loginPassword" class="auth-field" type="password" autocomplete="current-password" required placeholder="Tối thiểu 6 ký tự">
+            <div class="password-wrap">
+              <input id="loginPassword" class="auth-field" type="password" autocomplete="current-password" required placeholder="Tối thiểu 6 ký tự">
+              <button type="button" class="password-toggle" data-password-target="loginPassword" title="Hiện mật khẩu" aria-label="Hiện mật khẩu">
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
           </label>
+          <div class="flex justify-end">
+            <button id="forgotPasswordBtn" type="button" class="text-xs font-bold text-brand-green hover:text-emerald-900">Quên mật khẩu?</button>
+          </div>
           <button type="submit" class="w-full rounded-xl bg-brand-green hover:bg-emerald-900 text-white py-3 text-sm font-bold transition">
             <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Đăng nhập
           </button>
@@ -217,7 +241,12 @@
           </label>
           <label class="block">
             <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu</span>
-            <input id="registerPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+            <div class="password-wrap">
+              <input id="registerPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+              <button type="button" class="password-toggle" data-password-target="registerPassword" title="Hiện mật khẩu" aria-label="Hiện mật khẩu">
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
           </label>
           <label class="flex items-start gap-2 text-xs text-brand-muted leading-relaxed">
             <input id="registerConsent" type="checkbox" class="mt-0.5 accent-[#1B5E20]" required>
@@ -225,6 +254,35 @@
           </label>
           <button type="submit" class="w-full rounded-xl bg-brand-orange hover:bg-orange-700 text-white py-3 text-sm font-bold transition">
             <i class="fa-solid fa-user-plus mr-2"></i>Tạo tài khoản
+          </button>
+        </form>
+
+        <form id="resetForm" class="space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-brand-ink">Đặt lại mật khẩu</h3>
+            <button id="closeResetBtn" type="button" class="w-8 h-8 rounded-lg border border-brand-line text-brand-muted hover:bg-slate-50" title="Quay lại">
+              <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+          </div>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Email đã đăng ký</span>
+            <input id="resetEmail" class="auth-field" type="email" autocomplete="email" required placeholder="name@gmail.com">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Số điện thoại đã đăng ký</span>
+            <input id="resetPhone" class="auth-field" type="tel" autocomplete="tel" required placeholder="0xxxxxxxxx">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu mới</span>
+            <div class="password-wrap">
+              <input id="resetPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+              <button type="button" class="password-toggle" data-password-target="resetPassword" title="Hiện mật khẩu" aria-label="Hiện mật khẩu">
+                <i class="fa-solid fa-eye text-xs"></i>
+              </button>
+            </div>
+          </label>
+          <button type="submit" class="w-full rounded-xl bg-brand-orange hover:bg-orange-700 text-white py-3 text-sm font-bold transition">
+            <i class="fa-solid fa-key mr-2"></i>Đặt lại mật khẩu
           </button>
         </form>
 
@@ -1376,6 +1434,7 @@
       const login = tab === 'login';
       document.getElementById('loginForm').classList.toggle('hidden', !login);
       document.getElementById('registerForm').classList.toggle('hidden', login);
+      document.getElementById('resetForm').classList.add('hidden');
       const loginTab = document.getElementById('authLoginTab');
       const registerTab = document.getElementById('authRegisterTab');
       loginTab.className = login
@@ -1413,6 +1472,66 @@
     function ecvInitAuth() {
       document.getElementById('authLoginTab').addEventListener('click', () => ecvSwitchAuthTab('login'));
       document.getElementById('authRegisterTab').addEventListener('click', () => ecvSwitchAuthTab('register'));
+
+      document.querySelectorAll('[data-password-target]').forEach(button => {
+        button.addEventListener('click', () => {
+          const input = document.getElementById(button.dataset.passwordTarget);
+          const show = input.type === 'password';
+          input.type = show ? 'text' : 'password';
+          button.title = show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu';
+          button.setAttribute('aria-label', button.title);
+          button.innerHTML = `<i class="fa-solid ${show ? 'fa-eye-slash' : 'fa-eye'} text-xs"></i>`;
+        });
+      });
+
+      document.getElementById('forgotPasswordBtn').addEventListener('click', () => {
+        document.getElementById('loginForm').classList.add('hidden');
+        document.getElementById('registerForm').classList.add('hidden');
+        document.getElementById('resetForm').classList.remove('hidden');
+        ecvSetMessage('');
+        document.getElementById('resetEmail').focus();
+      });
+
+      document.getElementById('closeResetBtn').addEventListener('click', () => ecvSwitchAuthTab('login'));
+
+      document.getElementById('resetForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const email = document.getElementById('resetEmail').value.trim().toLowerCase();
+        const phone = document.getElementById('resetPhone').value.trim();
+        const password = document.getElementById('resetPassword').value;
+        const users = ecvUsers();
+        const user = users[email];
+
+        if (!user) {
+          ecvSetMessage('Không tìm thấy tài khoản với email này.');
+          return;
+        }
+        if (user.phone !== phone) {
+          ecvSetMessage('Số điện thoại không khớp với tài khoản.');
+          return;
+        }
+        if (password.length < 6) {
+          ecvSetMessage('Mật khẩu mới phải có ít nhất 6 ký tự.');
+          return;
+        }
+
+        user.passwordHash = await ecvHashPassword(password);
+        user.passwordResetAt = new Date().toISOString();
+        users[email] = user;
+        ecvSaveUsers(users);
+        ecvSendLead({
+          event: 'password_reset',
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          resetAt: user.passwordResetAt,
+          page: location.href
+        });
+        document.getElementById('resetForm').reset();
+        ecvSwitchAuthTab('login');
+        document.getElementById('loginEmail').value = email;
+        ecvSetMessage('Đặt lại mật khẩu thành công. Vui lòng đăng nhập.', false);
+      });
 
       document.getElementById('registerForm').addEventListener('submit', async e => {
         e.preventDefault();
