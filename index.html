@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECV Edu Center — Slide Deck Giao Tiếp 90 Phút</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              green: '#1B5E20',
+              greenSoft: '#EDF5EE',
+              orange: '#EA580C',
+              orangeSoft: '#FFF4ED',
+              ink: '#0F172A',
+              muted: '#475569',
+              line: '#E2E8F0',
+              canvas: '#F7F9F7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #F7F9F7;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Safe Flip Stage (never hides active content in iframes) */
+    .slide {
+      display: none;
+      min-height: calc(100vh - 176px);
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide.flip-next {
+      animation: slideInNext 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .slide.flip-prev {
+      animation: slideInPrev 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideInNext {
+      0% { opacity: 0.25; transform: translateX(22px) scale(0.992); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    @keyframes slideInPrev {
+      0% { opacity: 0.25; transform: translateX(-22px) scale(0.992); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Split Workspace */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 1rem;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .mode-lecture .split-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mode-lecture .board-pane {
+      display: none;
+    }
+
+    .mode-board .split-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .mode-board .lecture-pane {
+      display: none;
+    }
+
+    @media (max-width: 1023px) {
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .slide {
+        min-height: auto;
+      }
+    }
+
+    /* Glassboard Surface */
+    .board-surface {
+      position: relative;
+      flex: 1;
+      min-height: 290px;
+      background-color: #FAFDFB;
+      background-image: radial-gradient(#CBD5E1 1.05px, transparent 1.05px);
+      background-size: 20px 20px;
+    }
+
+    .board-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* 3D Vocabulary Flashcard */
+    .card-scene { perspective: 1200px; }
+    .card-inner {
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-inner.is-flipped { transform: rotateY(180deg); }
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back { transform: rotateY(180deg); }
+
+    .audio-btn:active { transform: scale(0.94); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #authScreen {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(234, 88, 12, 0.10), transparent 28rem),
+        radial-gradient(circle at 85% 85%, rgba(27, 94, 32, 0.12), transparent 30rem),
+        #F7F9F7;
+    }
+    .auth-field {
+      width: 100%;
+      border: 1px solid #E2E8F0;
+      border-radius: 0.75rem;
+      padding: 0.75rem 0.875rem;
+      outline: none;
+      background: white;
+      color: #0F172A;
+    }
+    .auth-field:focus {
+      border-color: #1B5E20;
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.10);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ACCOUNT GATE -->
+  <div id="authScreen" class="fixed inset-0 z-[100] p-4 flex items-center justify-center">
+    <div class="w-full max-w-md rounded-2xl border border-brand-line bg-white/95 shadow-2xl overflow-hidden">
+      <div class="px-6 pt-6 pb-4 border-b border-brand-line">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-brand-greenSoft border border-brand-green/20 flex items-center justify-center">
+            <i class="fa-solid fa-graduation-cap text-brand-green"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-brand-ink">ECV Edu Center</h2>
+            <p class="text-xs text-brand-muted">Đăng ký hoặc đăng nhập để vào bài học</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6">
+        <div class="grid grid-cols-2 rounded-xl bg-slate-100 p-1 mb-5">
+          <button id="authLoginTab" type="button" class="rounded-lg py-2 text-sm font-bold bg-white text-brand-green shadow-sm">Đăng nhập</button>
+          <button id="authRegisterTab" type="button" class="rounded-lg py-2 text-sm font-bold text-brand-muted">Đăng ký</button>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Email</span>
+            <input id="loginEmail" class="auth-field" type="email" autocomplete="email" required placeholder="name@gmail.com">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu</span>
+            <input id="loginPassword" class="auth-field" type="password" autocomplete="current-password" required placeholder="Tối thiểu 6 ký tự">
+          </label>
+          <button type="submit" class="w-full rounded-xl bg-brand-green hover:bg-emerald-900 text-white py-3 text-sm font-bold transition">
+            <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Đăng nhập
+          </button>
+        </form>
+
+        <form id="registerForm" class="space-y-3 hidden">
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Họ và tên</span>
+            <input id="registerName" class="auth-field" type="text" autocomplete="name" required minlength="2" placeholder="Nguyễn Văn A">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Email</span>
+            <input id="registerEmail" class="auth-field" type="email" autocomplete="email" required placeholder="name@gmail.com">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Số điện thoại</span>
+            <input id="registerPhone" class="auth-field" type="tel" autocomplete="tel" required placeholder="0xxxxxxxxx">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu</span>
+            <input id="registerPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+          </label>
+          <label class="flex items-start gap-2 text-xs text-brand-muted leading-relaxed">
+            <input id="registerConsent" type="checkbox" class="mt-0.5 accent-[#1B5E20]" required>
+            <span>Tôi đồng ý để ECV Edu Center lưu và liên hệ theo thông tin đã cung cấp.</span>
+          </label>
+          <button type="submit" class="w-full rounded-xl bg-brand-orange hover:bg-orange-700 text-white py-3 text-sm font-bold transition">
+            <i class="fa-solid fa-user-plus mr-2"></i>Tạo tài khoản
+          </button>
+        </form>
+
+        <p id="authMessage" class="mt-3 min-h-5 text-center text-xs font-semibold text-red-600"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT 56px SINGLE-ROW TOP BAR -->
+  <header class="h-14 sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-brand-line">
+    <div class="h-full max-w-[1440px] mx-auto px-3 sm:px-5 flex items-center justify-between gap-2">
+      <!-- Brand Logo + Title -->
+      <button type="button" onclick="goToSlide(0)" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <div class="w-10 h-10 rounded-full bg-white border border-brand-line shadow-xs flex items-center justify-center shrink-0 overflow-hidden">
+          <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo ECV Edu Center">
+            <defs>
+              <path id="ecvTopArc" d="M 32,112 A 78,78 0 0,1 188,112" />
+              <path id="ecvBottomArc" d="M 28,118 A 82,82 0 0,0 192,118" />
+            </defs>
+            <g transform="translate(110, 110)">
+              <g transform="rotate(0)">
+                <path d="M 0,18 L -28,36 L -28,68 L 0,50 Z" fill="#1B5E20" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 0,18 L 28,36 L 28,68 L 0,50 Z" fill="#15803d" stroke="#EA580C" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <g transform="rotate(72)">
+                <path d="M 0,18 L -28,36 L -28,68 L 0,50 Z" fill="#1B5E20" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 0,18 L 28,36 L 28,68 L 0,50 Z" fill="#15803d" stroke="#EA580C" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <g transform="rotate(144)">
+                <path d="M 0,18 L -28,36 L -28,68 L 0,50 Z" fill="#1B5E20" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 0,18 L 28,36 L 28,68 L 0,50 Z" fill="#15803d" stroke="#EA580C" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <g transform="rotate(216)">
+                <path d="M 0,18 L -28,36 L -28,68 L 0,50 Z" fill="#1B5E20" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 0,18 L 28,36 L 28,68 L 0,50 Z" fill="#15803d" stroke="#EA580C" stroke-width="3" stroke-linejoin="round" />
+              </g>
+              <g transform="rotate(288)">
+                <path d="M 0,18 L -28,36 L -28,68 L 0,50 Z" fill="#1B5E20" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" />
+                <path d="M 0,18 L 28,36 L 28,68 L 0,50 Z" fill="#15803d" stroke="#EA580C" stroke-width="3" stroke-linejoin="round" />
+              </g>
+            </g>
+            <text fill="#1B5E20" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="1.2">
+              <textPath href="#ecvTopArc" startOffset="50%" text-anchor="middle">ECV EDU CENTER</textPath>
+            </text>
+            <text fill="#1B5E20" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="1.4">
+              <textPath href="#ecvBottomArc" startOffset="50%" text-anchor="middle">KẾT NỐI NĂM CHÂU</textPath>
+            </text>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="text-sm font-bold text-brand-ink leading-tight truncate group-hover:text-brand-green transition">
+            ECV Edu Center
+          </div>
+          <div class="text-[11px] text-brand-muted truncate hidden sm:block">
+            Giao tiếp 90 phút • Kết nối năm châu
+          </div>
+        </div>
+      </button>
+
+      <!-- Center: Slide Counter + Prev/Next -->
+      <div class="flex items-center gap-1.5">
+        <button id="prevBtn" type="button" onclick="goToSlide(currentSlide - 1)" class="h-8 w-8 rounded-lg border border-brand-line bg-white hover:bg-slate-50 disabled:opacity-35 text-brand-ink flex items-center justify-center transition" title="Slide trước (←)">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+        <span id="slideCounter" class="tabular-nums text-xs font-semibold text-brand-ink px-2.5 py-1 rounded-lg bg-slate-100 border border-brand-line">
+          1 / 11
+        </span>
+        <button id="nextBtn" type="button" onclick="goToSlide(currentSlide + 1)" class="h-8 w-8 rounded-lg bg-brand-green hover:bg-emerald-900 disabled:opacity-35 text-white flex items-center justify-center transition" title="Slide tiếp (→)">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Right: Drawer + Grammar + Speed + Layout + Fullscreen -->
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="toggleIndexDrawer()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-line bg-white hover:bg-slate-50 text-[11px] font-bold text-brand-ink transition" title="Mở danh mục slide">
+          <i class="fa-solid fa-list-ul text-[11px] text-brand-orange"></i>
+          <span class="hidden sm:inline">Danh mục</span>
+        </button>
+        <button type="button" onclick="goToSlide(10)" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-brand-green/30 bg-brand-greenSoft text-brand-green hover:bg-emerald-100 text-[11px] font-bold transition" title="Bảng tổng hợp ngữ pháp 5 chủ đề">
+          <i class="fa-solid fa-book-open-reader text-[11px]"></i>
+          <span>Ngữ pháp</span>
+        </button>
+        <div class="hidden lg:flex items-center rounded-lg border border-brand-line bg-slate-50 p-0.5 text-[11px] font-semibold">
+          <button id="rate1Btn" type="button" onclick="setRate(1.0)" class="px-2 py-1 rounded-md bg-white text-brand-ink shadow-2xs transition">1.0x</button>
+          <button id="rate075Btn" type="button" onclick="setRate(0.75)" class="px-2 py-1 rounded-md text-brand-muted hover:text-brand-ink transition">0.75x</button>
+        </div>
+
+        <div class="hidden sm:flex items-center rounded-lg border border-brand-line bg-slate-50 p-0.5 text-[11px] font-semibold">
+          <button id="modeSplitBtn" type="button" onclick="setMode('split')" class="px-2.5 py-1 rounded-md bg-brand-green text-white transition">Song song 50/50</button>
+          <button id="modeLectureBtn" type="button" onclick="setMode('lecture')" class="px-2.5 py-1 rounded-md text-brand-muted hover:text-brand-ink transition">Ưu tiên bài giảng</button>
+          <button id="modeBoardBtn" type="button" onclick="setMode('board')" class="px-2.5 py-1 rounded-md text-brand-muted hover:text-brand-ink transition">Ưu tiên bảng trắng</button>
+        </div>
+
+        <button id="accountBtn" type="button" onclick="showAuthScreen()" class="h-8 max-w-32 px-2.5 rounded-lg border border-brand-line bg-white hover:bg-slate-50 text-brand-ink text-[11px] font-bold flex items-center gap-1.5 transition" title="Tài khoản">
+          <i class="fa-solid fa-user text-xs text-brand-green"></i>
+          <span id="accountName" class="truncate">Tài khoản</span>
+        </button>
+
+        <button type="button" onclick="toggleFullscreen()" class="h-8 w-8 rounded-lg border border-brand-line bg-white hover:bg-slate-50 text-brand-ink flex items-center justify-center transition" title="Toàn màn hình">
+          <i id="fsIcon" class="fa-solid fa-expand text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- SLIDE INDEX BAR (ALWAYS VISIBLE FOR QUICK JUMPING) -->
+  <div class="bg-white border-b border-brand-line">
+    <div id="slideIndexBar" class="max-w-[1440px] mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+  </div>
+
+  <!-- SLIDE INDEX DRAWER -->
+  <div id="indexDrawerBackdrop" onclick="closeIndexDrawer()" class="fixed inset-0 bg-slate-900/35 z-40 hidden"></div>
+  <aside id="indexDrawer" class="fixed top-0 right-0 h-full w-80 max-w-[90vw] bg-white border-l border-brand-line shadow-2xl z-50 translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="h-14 px-4 border-b border-brand-line flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-list-ul text-brand-orange text-sm"></i>
+        <span class="text-sm font-extrabold text-brand-ink">Danh mục 11 Slide</span>
+      </div>
+      <button type="button" onclick="closeIndexDrawer()" class="w-8 h-8 rounded-lg border border-brand-line hover:bg-slate-50 text-brand-ink flex items-center justify-center">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+    <div id="indexDrawerList" class="p-3 space-y-1.5 overflow-y-auto flex-1"></div>
+  </aside>
+
+  <!-- MAIN FLIP STAGE -->
+  <main id="stage" class="flex-1 w-full max-w-[1440px] mx-auto px-3 sm:px-5 py-3 flex flex-col">
+
+    <!-- SLIDE 1: COVER & 90-MINUTE TIMELINE -->
+    <section class="slide active" data-index="0">
+      <div class="split-grid">
+        <div class="lecture-pane bg-white border border-brand-line rounded-2xl p-5 sm:p-7 flex flex-col justify-between shadow-xs">
+          <div>
+            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-brand-green bg-brand-greenSoft px-3 py-1 rounded-full">
+              <span>Slide 01</span>
+              <span>•</span>
+              <span>Giáo án 90 phút</span>
+            </div>
+            <h1 class="mt-4 text-2xl sm:text-4xl font-extrabold tracking-tight text-brand-ink leading-tight">
+              Tiếng Anh Giao Tiếp Thực Hành
+            </h1>
+            <p class="mt-2.5 text-sm sm:text-base text-brand-muted leading-relaxed max-w-2xl">
+              Chào hỏi, làm quen, nhờ giúp đỡ và xin thông tin/góp ý với 3–5 câu trả lời tương đồng nghĩa, từ khóa trọng tâm và ngữ pháp đơn giản.
+            </p>
+          </div>
+
+          <div class="my-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl border border-brand-line bg-brand-canvas">
+              <div class="text-xs font-bold text-brand-orange tabular-nums">00 – 10 PHÚT</div>
+              <div class="mt-1 font-bold text-sm text-brand-ink">Warm-up</div>
+              <p class="mt-0.5 text-xs text-brand-muted">Trò chơi <em>Guess the Situation</em> khởi động phản xạ.</p>
+            </div>
+            <button type="button" onclick="goToSlide(1)" class="text-left p-4 rounded-xl border border-brand-line bg-white hover:border-brand-green/50 transition">
+              <div class="text-xs font-bold text-brand-green tabular-nums">10 – 65 PHÚT</div>
+              <div class="mt-1 font-bold text-sm text-brand-ink">5 Chủ đề giao tiếp</div>
+              <p class="mt-0.5 text-xs text-brand-muted">Hàng xóm, trường/lớp, công sở, nhờ giúp đỡ, góp ý.</p>
+            </button>
+            <button type="button" onclick="goToSlide(7)" class="text-left p-4 rounded-xl border border-brand-line bg-white hover:border-brand-orange/60 transition">
+              <div class="text-xs font-bold text-brand-orange tabular-nums">65 – 85 PHÚT</div>
+              <div class="mt-1 font-bold text-sm text-brand-ink">Role-play Studio</div>
+              <p class="mt-0.5 text-xs text-brand-muted">Quay thẻ tình huống &amp; đồng hồ đổi vai 3 phút.</p>
+            </button>
+            <button type="button" onclick="goToSlide(8)" class="text-left p-4 rounded-xl border border-brand-line bg-white hover:border-brand-green/50 transition">
+              <div class="text-xs font-bold text-brand-green tabular-nums">85 – 90 PHÚT</div>
+              <div class="mt-1 font-bold text-sm text-brand-ink">Tổng kết &amp; Homework</div>
+              <p class="mt-0.5 text-xs text-brand-muted">Bài tập tương tác, ghi âm Zalo &amp; đáp án GV.</p>
+            </button>
+            <button type="button" onclick="goToSlide(10)" class="sm:col-span-2 text-left p-3.5 rounded-xl border border-brand-green/30 bg-brand-greenSoft/70 hover:bg-brand-greenSoft transition flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-brand-green">TRA CỨU NHANH</div>
+                <div class="font-bold text-sm text-brand-ink">Grammar Cheat-Sheet — Tổng hợp ngữ pháp &amp; thì 5 chủ đề</div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-brand-green"></i>
+            </button>
+          </div>
+        </div>
+        <aside class="board-pane" data-board="0"></aside>
+      </div>
+    </section>
+
+    <!-- SLIDES 2–6: 5 COMMUNICATION TOPICS -->
+    <section class="slide" data-index="1"><div class="split-grid"><div class="lecture-pane" id="topic-pane-0"></div><aside class="board-pane" data-board="1"></aside></div></section>
+    <section class="slide" data-index="2"><div class="split-grid"><div class="lecture-pane" id="topic-pane-1"></div><aside class="board-pane" data-board="2"></aside></div></section>
+    <section class="slide" data-index="3"><div class="split-grid"><div class="lecture-pane" id="topic-pane-2"></div><aside class="board-pane" data-board="3"></aside></div></section>
+    <section class="slide" data-index="4"><div class="split-grid"><div class="lecture-pane" id="topic-pane-3"></div><aside class="board-pane" data-board="4"></aside></div></section>
+    <section class="slide" data-index="5"><div class="split-grid"><div class="lecture-pane" id="topic-pane-4"></div><aside class="board-pane" data-board="5"></aside></div></section>
+
+    <!-- SLIDE 7: 3D FLASHCARDS -->
+    <section class="slide" data-index="6">
+      <div class="split-grid">
+        <div class="lecture-pane bg-white border border-brand-line rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-line">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-green">Slide 07 • Từ vựng trọng tâm</span>
+              <h2 class="text-xl font-extrabold text-brand-ink">Thẻ Flashcard 3D</h2>
+            </div>
+            <select id="fcTopicFilter" onchange="filterFlashcards()" class="text-xs font-semibold border border-brand-line rounded-lg px-2.5 py-1.5 bg-slate-50 text-brand-ink focus:outline-none focus:border-brand-green">
+              <option value="all">Tất cả 5 chủ đề</option>
+              <option value="1">Chủ đề 1: Hàng xóm mới</option>
+              <option value="2">Chủ đề 2: Trường / lớp mới</option>
+              <option value="3">Chủ đề 3: Nơi làm việc mới</option>
+              <option value="4">Chủ đề 4: Nhờ giúp đỡ</option>
+              <option value="5">Chủ đề 5: Xin thông tin / góp ý</option>
+            </select>
+          </div>
+
+          <div class="my-5 card-scene">
+            <div id="fcCardInner" onclick="flipFlashcard()" class="card-inner relative h-56 sm:h-64 w-full cursor-pointer">
+              <div class="card-face absolute inset-0 rounded-2xl border border-brand-line bg-brand-canvas p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span id="fcBadge" class="text-[11px] font-semibold text-brand-green bg-brand-greenSoft px-2.5 py-1 rounded-full">Chủ đề 1</span>
+                  <button type="button" onclick="event.stopPropagation(); speak(currentFlashcards[fcIndex]?.en || '')" class="audio-btn w-9 h-9 rounded-full bg-white border border-brand-line text-brand-orange hover:bg-brand-orange hover:text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-volume-high text-xs"></i>
+                  </button>
+                </div>
+                <div class="text-center">
+                  <div id="fcEn" class="text-2xl sm:text-3xl font-extrabold text-brand-ink">move in</div>
+                  <div class="mt-2 text-xs text-brand-muted">Nhấn vào thẻ để lật xem nghĩa</div>
+                </div>
+                <div id="fcCounter" class="text-center text-[11px] font-semibold text-brand-muted tabular-nums">1 / 25</div>
+              </div>
+
+              <div class="card-face card-back absolute inset-0 rounded-2xl border border-brand-orange/40 bg-brand-orangeSoft/60 p-6 flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-semibold text-brand-orange bg-white px-2.5 py-1 rounded-full border border-orange-200">Nghĩa &amp; Ví dụ</span>
+                  <button type="button" onclick="event.stopPropagation(); speak(currentFlashcards[fcIndex]?.ex || '')" class="audio-btn px-3 py-1 rounded-full bg-brand-green text-white text-xs font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-volume-high text-[11px]"></i> Nghe ví dụ
+                  </button>
+                </div>
+                <div class="text-center space-y-2">
+                  <div id="fcVi" class="text-xl sm:text-2xl font-extrabold text-brand-orange">chuyển vào</div>
+                  <p id="fcEx" class="text-xs sm:text-sm italic text-slate-700 bg-white/85 rounded-xl px-3 py-2 border border-orange-200/70">
+                    Yes, we just moved in yesterday!
+                  </p>
+                </div>
+                <div class="text-center text-[11px] text-brand-muted">Nhấn để lật lại</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-brand-line">
+            <button type="button" onclick="prevFlashcard()" class="px-3.5 py-2 rounded-xl border border-brand-line bg-white hover:bg-slate-50 text-xs font-semibold text-brand-ink">
+              <i class="fa-solid fa-arrow-left mr-1"></i> Trước
+            </button>
+            <button type="button" onclick="shuffleFlashcards()" class="px-3.5 py-2 rounded-xl bg-brand-orangeSoft text-brand-orange border border-orange-200 hover:bg-orange-100 text-xs font-semibold">
+              <i class="fa-solid fa-shuffle mr-1"></i> Trộn thẻ
+            </button>
+            <button type="button" onclick="nextFlashcard()" class="px-3.5 py-2 rounded-xl bg-brand-green hover:bg-emerald-900 text-white text-xs font-semibold">
+              Tiếp <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+        </div>
+        <aside class="board-pane" data-board="6"></aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: ROLE-PLAY STUDIO -->
+    <section class="slide" data-index="7">
+      <div class="split-grid">
+        <div class="lecture-pane bg-white border border-brand-line rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xs">
+          <div class="pb-3 border-b border-brand-line">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange">Slide 08 • 65–85 Phút</span>
+            <h2 class="text-xl font-extrabold text-brand-ink">Role-play Studio</h2>
+          </div>
+
+          <div class="my-4 space-y-4">
+            <div class="rounded-2xl border border-brand-line bg-brand-canvas p-5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="rpBadge" class="text-[11px] font-semibold text-brand-green bg-brand-greenSoft px-2.5 py-1 rounded-full">Sẵn sàng rút thẻ</span>
+                <button id="rpSpeakBtn" type="button" onclick="speak(currentRpQuestion)" class="hidden audio-btn px-3 py-1 rounded-full bg-brand-orange text-white text-xs font-semibold">
+                  <i class="fa-solid fa-volume-high mr-1"></i> Nghe câu hỏi
+                </button>
+              </div>
+              <p id="rpQuestion" class="mt-3 text-lg sm:text-xl font-extrabold text-brand-ink leading-snug">
+                Nhấn "Quay tình huống" để chọn ngẫu nhiên 1 câu hỏi từ 5 chủ đề.
+              </p>
+              <p id="rpKeywords" class="mt-2 text-xs text-brand-muted"></p>
+              <button type="button" onclick="spinRoleplay()" class="mt-4 px-4 py-2.5 rounded-xl bg-brand-orange hover:bg-orange-700 text-white text-sm font-semibold inline-flex items-center gap-2 transition">
+                <i class="fa-solid fa-dice"></i> Quay tình huống
+              </button>
+            </div>
+
+            <div class="rounded-2xl border border-brand-line bg-white p-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-brand-muted">Đồng hồ đổi vai (3 phút)</div>
+                <div id="rpTimer" class="tabular-nums text-3xl font-extrabold text-brand-green">03:00</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="rpTimerBtn" type="button" onclick="toggleRpTimer()" class="px-4 py-2 rounded-xl bg-brand-green hover:bg-emerald-900 text-white text-xs font-semibold transition">
+                  <i class="fa-solid fa-play mr-1"></i> Bắt đầu
+                </button>
+                <button type="button" onclick="resetRpTimer()" class="px-3 py-2 rounded-xl border border-brand-line hover:bg-slate-50 text-xs font-semibold text-brand-ink transition">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-brand-line text-xs text-brand-muted">
+            Quy tắc phản xạ: Mỗi lượt hỏi, học viên <strong>bắt buộc</strong> chọn cách trả lời khác với lượt trước.
+          </div>
+        </div>
+        <aside class="board-pane" data-board="7"></aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: HOMEWORK WORKSHEET (EXERCISES 1–3) -->
+    <section class="slide" data-index="8">
+      <div class="split-grid">
+        <div class="lecture-pane bg-white border border-brand-line rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xs overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-line">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-green">Slide 09 • Homework Worksheet</span>
+              <h2 class="text-xl font-extrabold text-brand-ink">Bài tập 1–3: Từ vựng, Ngữ pháp &amp; Nối câu</h2>
+            </div>
+            <span id="hwScore" class="tabular-nums text-xs font-bold text-brand-orange bg-brand-orangeSoft border border-orange-200 px-3 py-1 rounded-full">
+              Điểm: 0 / 17
+            </span>
+          </div>
+
+          <div id="hwContainer" class="my-3 space-y-4 text-xs sm:text-sm"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-brand-line">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="checkHomework()" class="px-4 py-2 rounded-xl bg-brand-green hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold transition">
+                <i class="fa-solid fa-check-double mr-1.5"></i> Kiểm tra &amp; chấm điểm
+              </button>
+              <button type="button" onclick="resetHomework()" class="px-3.5 py-2 rounded-xl border border-brand-line hover:bg-slate-50 text-xs sm:text-sm font-semibold text-brand-ink transition">
+                Làm lại
+              </button>
+            </div>
+            <button type="button" onclick="goToSlide(9)" class="text-xs font-semibold text-brand-orange hover:underline">
+              Sang Bài 4 &amp; Đáp án →
+            </button>
+          </div>
+        </div>
+        <aside class="board-pane" data-board="8"></aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: WRITING, VOICE NOTE & ANSWER KEY -->
+    <section class="slide" data-index="9">
+      <div class="split-grid">
+        <div class="lecture-pane bg-white border border-brand-line rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xs overflow-y-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-line">
+            <div>
+              <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-orange">Slide 10 • Speaking &amp; Key</span>
+              <h2 class="text-xl font-extrabold text-brand-ink">Bài tập 4 (Voice Note) &amp; Đáp án GV</h2>
+            </div>
+            <button type="button" onclick="toggleAnswerKey()" class="px-3 py-1.5 rounded-lg border border-brand-line bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-brand-ink transition">
+              <i id="keyIcon" class="fa-solid fa-eye mr-1"></i> <span id="keyLabel">Hiện đáp án GV</span>
+            </button>
+          </div>
+
+          <div class="my-3 space-y-3 text-xs sm:text-sm">
+            <div class="p-3.5 rounded-xl border border-brand-line bg-brand-canvas space-y-2">
+              <div class="font-bold text-brand-ink">Tình huống A: "How is your first day going so far?"</div>
+              <input type="text" placeholder="Cách trả lời 1..." class="w-full px-3 py-1.5 rounded-lg border border-brand-line bg-white focus:outline-none focus:border-brand-green">
+              <input type="text" placeholder="Cách trả lời 2..." class="w-full px-3 py-1.5 rounded-lg border border-brand-line bg-white focus:outline-none focus:border-brand-green">
+            </div>
+
+            <div class="p-3.5 rounded-xl border border-brand-line bg-brand-orangeSoft/50 space-y-2">
+              <div class="font-bold text-brand-ink">Tình huống B: "Would you mind helping me move this table?"</div>
+              <input type="text" placeholder="Cách 1 (Đồng ý)..." class="w-full px-3 py-1.5 rounded-lg border border-brand-line bg-white focus:outline-none focus:border-brand-orange">
+              <input type="text" placeholder="Cách 2 (Từ chối lịch sự)..." class="w-full px-3 py-1.5 rounded-lg border border-brand-line bg-white focus:outline-none focus:border-brand-orange">
+            </div>
+
+            <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700">
+              <strong class="text-brand-green">Voice Note (Zalo):</strong> Đọc to câu hỏi và 2 cách trả lời (1–2 phút) gửi vào nhóm lớp trước buổi học tiếp theo.
+            </div>
+
+            <div id="answerKeyBox" class="hidden p-3.5 rounded-xl border border-brand-green/30 bg-brand-greenSoft text-xs text-brand-ink space-y-1">
+              <div class="font-bold text-brand-green">Đáp án tham khảo (Bài 1–3)</div>
+              <div><strong>Bài 1:</strong> 1. move in • 2. unpacking • 3. nervous • 4. forward to • 5. give me a hand • 6. in a rush • 7. suggestion</div>
+              <div><strong>Bài 2:</strong> 1. helping • 2. the restroom is • 3. meeting • 4. could • 5. moved</div>
+              <div><strong>Bài 3:</strong> 1-c • 2-a • 3-d • 4-b • 5-e</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-3 border-t border-brand-line">
+            <span class="text-xs text-brand-muted">ECV Edu Center • Kết nối năm châu</span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="goToSlide(10)" class="px-3.5 py-2 rounded-xl border border-brand-green text-brand-green hover:bg-brand-greenSoft text-xs font-semibold transition">
+                Xem Cheat-Sheet Ngữ pháp
+              </button>
+              <button type="button" onclick="goToSlide(0)" class="px-4 py-2 rounded-xl bg-brand-green hover:bg-emerald-900 text-white text-xs font-semibold transition">
+                Về Slide 01
+              </button>
+            </div>
+          </div>
+        </div>
+        <aside class="board-pane" data-board="9"></aside>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: GRAMMAR CHEAT-SHEET (ALL 5 TOPICS AT A GLANCE) -->
+    <section class="slide" data-index="10">
+      <div class="split-grid">
+        <div class="lecture-pane bg-white border border-brand-line rounded-2xl p-5 sm:p-6 flex flex-col justify-between shadow-xs overflow-y-auto">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-brand-line">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-green">Slide 11 • Grammar Reference</span>
+                <h2 class="text-xl font-extrabold text-brand-ink">Grammar Cheat-Sheet — Tổng hợp 5 Chủ đề</h2>
+              </div>
+              <button type="button" onclick="copyAllGrammarToBoard(10)" class="px-3 py-1.5 rounded-lg bg-brand-green hover:bg-emerald-900 text-white text-xs font-semibold transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-copy"></i> Chép toàn bộ lên bảng GV
+              </button>
+            </div>
+            <div id="grammarCheatSheetList" class="mt-3.5 space-y-2.5"></div>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-brand-line flex items-center justify-between text-xs">
+            <span class="text-brand-muted">Nhấn vào từng chủ đề để mở slide bài giảng tương ứng.</span>
+            <button type="button" onclick="goToSlide(0)" class="px-3.5 py-1.5 rounded-xl bg-brand-orange text-white font-semibold hover:bg-orange-700 transition">
+              Về Slide 01
+            </button>
+          </div>
+        </div>
+        <aside class="board-pane" data-board="10"></aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM DOT STRIP -->
+  <footer class="h-10 max-w-[1440px] w-full mx-auto px-3 sm:px-5 pb-2 flex items-center justify-center gap-1.5 overflow-x-auto no-scrollbar" id="dotStrip"></footer>
+
+  <script>
+    const TOPICS = [
+      {
+        num: 1, slide: '02', time: '10 phút', short: 'CĐ 1: Hàng xóm',
+        title: 'Chào hỏi hàng xóm khi gia đình mới chuyển đến khu phố mới',
+        questions: [
+          'Hi there! Are you the new neighbors who just moved in?',
+          'Hello! Welcome to the neighborhood! When did you move here?',
+          'Good morning! Are you settling in okay?',
+          'Hey, I live just next door. Nice to meet you! Where did you move from?'
+        ],
+        answers: [
+          'Yes, we just moved in yesterday! Nice to meet you.',
+          "Hi! We're the new family in house number 12. So glad to be here!",
+          "Thank you so much! We're still unpacking, but everyone is so friendly.",
+          'Oh, hi! We moved here from Ho Chi Minh City last weekend.',
+          'Thanks for the warm welcome! Feel free to drop by anytime.'
+        ],
+        keywords: [
+          { en: 'move in', vi: 'chuyển vào', ex: 'Yes, we just moved in yesterday!' },
+          { en: 'next door', vi: 'nhà bên cạnh', ex: 'I live just next door.' },
+          { en: 'settle in', vi: 'ổn định chỗ ở', ex: 'Are you settling in okay?' },
+          { en: 'unpack', vi: 'dỡ đồ', ex: "We're still unpacking." },
+          { en: 'drop by', vi: 'ghé chơi', ex: 'Feel free to drop by anytime.' }
+        ],
+        structures: 'We just moved in [time]. • Thanks for the warm welcome!',
+        grammar: 'Past Simple (moved in) • Present Continuous (unpacking)',
+        grammarFocus: {
+          tenseName: 'Past Simple & Present Continuous',
+          rule: 'Dùng Quá khứ đơn (V2/ed) cho thời điểm chuyển đến đã kết thúc; dùng Hiện tại tiếp diễn (am/is/are + V-ing) cho việc dỡ đồ/ổn định đang diễn ra.',
+          formulas: ['S + V2/ed + [time]', 'S + am/is/are + V-ing', 'Are you + [Noun phrase]?'],
+          examples: ['We moved here from Ho Chi Minh City last weekend.', "We're still unpacking our boxes right now."]
+        },
+        sampleNote: 'Topic 1 • Past Simple: moved in yesterday | Present Cont.: unpacking'
+      },
+      {
+        num: 2, slide: '03', time: '10 phút', short: 'CĐ 2: Trường/lớp',
+        title: 'Chào hỏi / Giới thiệu khi chuyển vào trường / lớp mới',
+        questions: [
+          'Hi! Are you new to this class/school?',
+          'Hello everyone, could you please introduce yourself to the class?',
+          "Hey! I haven't seen you around before. What's your name?",
+          'Welcome to our class! Which school did you transfer from?'
+        ],
+        answers: [
+          "Hi everyone! I'm Minh, and I'm a new student here.",
+          "Yes, today is my first day! I'm a bit nervous, so please help me out.",
+          'Nice to meet you all! I just transferred from my old school this semester.',
+          "Hello! I'm really excited to be in this class and make new friends.",
+          'Hi! You can call me Nam. I love playing soccer and listening to music.'
+        ],
+        keywords: [
+          { en: 'new student', vi: 'học sinh mới', ex: "I'm a new student here." },
+          { en: 'transfer from', vi: 'chuyển từ', ex: 'I transferred from my old school.' },
+          { en: 'nervous', vi: 'hồi hộp', ex: "I'm a bit nervous today." },
+          { en: 'excited', vi: 'hào hứng', ex: "I'm excited to make new friends." },
+          { en: 'help out', vi: 'giúp đỡ', ex: 'Please help me out.' }
+        ],
+        structures: "I'm [Name] / You can call me [Nickname]. • Excited to [V].",
+        grammar: 'Present Simple • Present Perfect • -ed adjectives',
+        grammarFocus: {
+          tenseName: 'Present Simple, Present Perfect & -ed Adjectives',
+          rule: 'Dùng Hiện tại đơn cho tên/sở thích; Hiện tại hoàn thành cơ bản cho trải nghiệm chưa từng gặp; tính từ đuôi -ed diễn tả cảm xúc của người nói.',
+          formulas: ['S + V(s/es) (sở thích)', "haven't + V3/ed before", 'be + excited / nervous + to V'],
+          examples: ['I love playing soccer and listening to music.', "I haven't seen you around before."]
+        },
+        sampleNote: 'Topic 2 • Present Simple (likes) • -ed adjectives (excited, nervous)'
+      },
+      {
+        num: 3, slide: '04', time: '15 phút', short: 'CĐ 3: Công sở',
+        title: 'Chào hỏi khi đến nơi làm việc mới',
+        questions: [
+          'Welcome aboard! How is your first day going so far?',
+          "Hi! Are you the new member of our team? What's your role?",
+          'Good morning! Have you met the rest of the team yet?',
+          'Hello, I am Lan from Marketing. Let me know if you need anything!'
+        ],
+        answers: [
+          "Thank you! I'm Minh, the new coordinator. Happy to join the team.",
+          'Everything is going great so far, everyone has been very supportive!',
+          "Not yet, I've only met our manager. I'd love to meet everyone!",
+          "I'm really looking forward to working and learning from all of you.",
+          "Thanks so much! I'm still getting used to everything, so I appreciate your help."
+        ],
+        keywords: [
+          { en: 'welcome aboard', vi: 'chào mừng gia nhập', ex: 'Welcome aboard!' },
+          { en: 'supportive', vi: 'nhiệt tình hỗ trợ', ex: 'Everyone has been supportive.' },
+          { en: 'appreciate', vi: 'trân trọng', ex: 'I appreciate your help.' },
+          { en: 'get used to', vi: 'làm quen với', ex: "I'm getting used to it." },
+          { en: 'department', vi: 'phòng ban', ex: 'I am from the Marketing department.' }
+        ],
+        structures: "I'm looking forward to + V-ing. • I really appreciate your help.",
+        grammar: 'look forward to + V-ing/Noun • get used to + V-ing/Noun',
+        grammarFocus: {
+          tenseName: 'look forward to & get used to + V-ing/Noun',
+          rule: 'Sau "to" trong hai cụm cố định này là Danh từ hoặc V-ing (không dùng động từ nguyên mẫu). Dùng Hiện tại hoàn thành để hỏi/đáp về trải nghiệm từ đầu ngày.',
+          formulas: ['look forward to + V-ing / Noun', 'get used to + V-ing / Noun', 'Have you + V3/ed + yet?'],
+          examples: ["I'm really looking forward to working with you all.", "I'm still getting used to the new tools."]
+        },
+        sampleNote: 'Topic 3 • look forward to + V-ing • get used to + Noun/V-ing'
+      },
+      {
+        num: 4, slide: '05', time: '10 phút', short: 'CĐ 4: Giúp đỡ',
+        title: 'Xin nhờ sự giúp đỡ',
+        questions: [
+          'Could you please give me a hand with this?',
+          'Excuse me, do you have a minute? I need a little help.',
+          'Would you mind helping me carry or check this?',
+          "I'm a bit stuck here. Can you show me how to do this?"
+        ],
+        answers: [
+          'Of course! What do you need help with?',
+          "Sure thing! I'd be happy to help you.",
+          'No problem at all! Let me take a look.',
+          "Yes, I have a few minutes right now. Tell me what's going on.",
+          "I'm so sorry, I'm in a rush right now. Can I help you in 10 minutes?"
+        ],
+        keywords: [
+          { en: 'give me a hand', vi: 'giúp một tay', ex: 'Could you give me a hand?' },
+          { en: 'stuck', vi: 'bị kẹt', ex: "I'm a bit stuck here." },
+          { en: 'sure thing', vi: 'chắc chắn rồi', ex: 'Sure thing!' },
+          { en: 'take a look', vi: 'xem qua', ex: 'Let me take a look.' },
+          { en: 'in a rush', vi: 'đang vội', ex: "I'm in a rush right now." }
+        ],
+        structures: 'Could you please + [V]? • Would you mind + [V-ing]?',
+        grammar: 'Modal verbs (Can/Could/Would) • Would you mind + V-ing?',
+        grammarFocus: {
+          tenseName: 'Polite Modals & Would you mind + V-ing?',
+          rule: 'Dùng Could/Can + V nguyên mẫu để nhờ lịch sự. Với "Would you mind + V-ing?", trả lời đồng ý dùng "Not at all / No problem" (nghĩa là không phiền).',
+          formulas: ['Could / Can you + V (bare)?', 'Would you mind + V-ing?', 'Agree: Not at all / No problem'],
+          examples: ['Would you mind helping me check this?', 'No problem at all! Let me take a look.']
+        },
+        sampleNote: 'Topic 4 • Would you mind + V-ing? → Not at all / No problem'
+      },
+      {
+        num: 5, slide: '06', time: '10 phút', short: 'CĐ 5: Góp ý',
+        title: 'Xin thông tin / góp ý',
+        questions: [
+          'Excuse me, could you tell me where the restroom is?',
+          'What do you think about my presentation? Any feedback?',
+          'Do you have any advice or suggestions for me on this?',
+          "I'd love to hear your thoughts. How can I improve this?"
+        ],
+        answers: [
+          'Sure! Go straight ahead and turn left, next to the elevator.',
+          'It looks great overall! Maybe you could make the text a bit bigger.',
+          'I really liked your idea. One small suggestion is to keep it shorter.',
+          "You're doing very well! Just try to speak a little more slowly.",
+          'Let me check the details for you and get back to you in a moment.'
+        ],
+        keywords: [
+          { en: 'feedback', vi: 'phản hồi', ex: 'Any feedback for me?' },
+          { en: 'suggestion', vi: 'đề xuất', ex: 'One small suggestion is...' },
+          { en: 'improve', vi: 'cải thiện', ex: 'How can I improve this?' },
+          { en: 'overall', vi: 'nhìn chung', ex: 'It looks great overall!' },
+          { en: 'get back to you', vi: 'phản hồi lại', ex: "I'll get back to you soon." }
+        ],
+        structures: 'Could you tell me + [Wh + S + V]? • Maybe you could + [V].',
+        grammar: 'Indirect questions • Polite suggestions',
+        grammarFocus: {
+          tenseName: 'Indirect Questions & Soft Suggestions',
+          rule: 'Trong câu hỏi gián tiếp, giữ trật tự xuôi (Wh-word + S + V, không đảo trợ động từ). Khi góp ý, dùng "Maybe you could + V" để nhẹ nhàng, không áp đặt.',
+          formulas: ['Could you tell me + Wh + S + V?', 'Maybe you could + V (bare)', 'One small suggestion is to + V'],
+          examples: ['Could you tell me where the restroom is?', 'Maybe you could make the text a bit bigger.']
+        },
+        sampleNote: 'Topic 5 • Indirect Q: Could you tell me where + S + V?'
+      }
+    ];
+
+    const SLIDE_META = [
+      { label: '01 Tổng quan', sub: 'Lộ trình 90 phút' },
+      { label: '02 CĐ 1', sub: 'Hàng xóm mới' },
+      { label: '03 CĐ 2', sub: 'Trường / lớp mới' },
+      { label: '04 CĐ 3', sub: 'Nơi làm việc mới' },
+      { label: '05 CĐ 4', sub: 'Xin giúp đỡ' },
+      { label: '06 CĐ 5', sub: 'Thông tin & góp ý' },
+      { label: '07 Flashcards', sub: '25 từ khóa 3D' },
+      { label: '08 Role-play', sub: 'Quay thẻ & 3 phút' },
+      { label: '09 Bài tập 1–3', sub: 'Chấm điểm tự động' },
+      { label: '10 Bài tập 4', sub: 'Voice Note & Key' },
+      { label: '11 Ngữ pháp', sub: 'Cheat-Sheet 5 CĐ' }
+    ];
+
+    /* Audio */
+    let speechRate = 1.0;
+    function setRate(r) {
+      speechRate = r;
+      const b1 = document.getElementById('rate1Btn');
+      const b075 = document.getElementById('rate075Btn');
+      if (b1) b1.className = r === 1.0 ? 'px-2 py-1 rounded-md bg-white text-brand-ink shadow-2xs transition' : 'px-2 py-1 rounded-md text-brand-muted hover:text-brand-ink transition';
+      if (b075) b075.className = r === 0.75 ? 'px-2 py-1 rounded-md bg-white text-brand-ink shadow-2xs transition' : 'px-2 py-1 rounded-md text-brand-muted hover:text-brand-ink transition';
+    }
+    function speak(text) {
+      try {
+        if (!('speechSynthesis' in window) || !text) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = speechRate;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    }
+    function esc(s) { return String(s).replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
+
+    /* Slide Index Drawer & Bar */
+    function toggleIndexDrawer() {
+      const drawer = document.getElementById('indexDrawer');
+      const backdrop = document.getElementById('indexDrawerBackdrop');
+      const isOpen = !drawer.classList.contains('translate-x-full');
+      if (isOpen) closeIndexDrawer();
+      else {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      }
+    }
+    function closeIndexDrawer() {
+      document.getElementById('indexDrawer')?.classList.add('translate-x-full');
+      document.getElementById('indexDrawerBackdrop')?.classList.add('hidden');
+    }
+    function renderSlideIndex() {
+      const bar = document.getElementById('slideIndexBar');
+      const drawerList = document.getElementById('indexDrawerList');
+      if (bar) {
+        bar.innerHTML = SLIDE_META.map((m, i) => `
+          <button type="button" data-idx-btn="${i}" onclick="goToSlide(${i})" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition border border-transparent">
+            ${m.label}
+          </button>
+        `).join('');
+      }
+      if (drawerList) {
+        drawerList.innerHTML = SLIDE_META.map((m, i) => `
+          <button type="button" data-drawer-btn="${i}" onclick="goToSlide(${i}); closeIndexDrawer();" class="w-full text-left px-3 py-2.5 rounded-xl border border-brand-line hover:border-brand-green/50 transition flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-brand-ink">${m.label}</div>
+              <div class="text-[11px] text-brand-muted">${m.sub}</div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-[10px] text-brand-muted"></i>
+          </button>
+        `).join('');
+      }
+    }
+
+    /* Render Topics */
+    function renderTopics() {
+      TOPICS.forEach((t, idx) => {
+        const pane = document.getElementById(`topic-pane-${idx}`);
+        if (!pane) return;
+        const boardIdx = idx + 1;
+        pane.className = 'lecture-pane bg-white border border-brand-line rounded-2xl p-5 flex flex-col justify-between shadow-xs overflow-y-auto';
+        pane.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-brand-line">
+              <div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-green">Slide ${t.slide} • Chủ đề ${t.num}</span>
+                <h2 class="text-base sm:text-lg font-extrabold text-brand-ink leading-snug">${t.title}</h2>
+              </div>
+              <span class="tabular-nums text-[11px] font-semibold text-brand-orange bg-brand-orangeSoft px-2.5 py-1 rounded-full shrink-0">${t.time}</span>
+            </div>
+
+            <div class="mt-3.5 grid grid-cols-1 xl:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-muted">Câu hỏi tương đồng (4)</div>
+                ${t.questions.map(q => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-brand-line bg-brand-canvas text-xs text-brand-ink">
+                    <span>${q}</span>
+                    <button type="button" onclick="speak('${esc(q)}')" class="audio-btn w-7 h-7 rounded-lg bg-white border border-brand-line text-brand-green hover:bg-brand-green hover:text-white shrink-0 flex items-center justify-center transition">
+                      <i class="fa-solid fa-volume-high text-[11px]"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-brand-muted">Câu trả lời đa dạng (5)</div>
+                ${t.answers.map((a, i) => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-orange-200/70 bg-brand-orangeSoft/55 text-xs text-brand-ink">
+                    <span><strong class="text-brand-orange tabular-nums">${i + 1}.</strong> ${a}</span>
+                    <button type="button" onclick="speak('${esc(a)}')" class="audio-btn w-7 h-7 rounded-lg bg-white border border-orange-200 text-brand-orange hover:bg-brand-orange hover:text-white shrink-0 flex items-center justify-center transition">
+                      <i class="fa-solid fa-volume-high text-[11px]"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="mt-3.5 rounded-2xl border-2 border-brand-green/35 bg-brand-greenSoft/65 p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-md bg-brand-green text-white text-[10px] font-extrabold uppercase tracking-wide">Ngữ pháp &amp; Thì trọng tâm</span>
+                  <h3 class="text-xs sm:text-sm font-extrabold text-brand-green">${t.grammarFocus.tenseName}</h3>
+                </div>
+                <button type="button" onclick="copyGrammarToBoard(${idx}, ${boardIdx})" class="px-2.5 py-1 rounded-lg bg-white hover:bg-brand-orangeSoft text-brand-orange border border-orange-200 text-[11px] font-bold transition inline-flex items-center gap-1.5">
+                  <i class="fa-solid fa-chalkboard"></i>
+                  <span>Chép lên bảng GV</span>
+                </button>
+              </div>
+
+              <p class="text-xs text-brand-ink leading-relaxed font-medium">${t.grammarFocus.rule}</p>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${t.grammarFocus.formulas.map(f => `
+                  <span class="px-2.5 py-1 rounded-lg bg-white border border-brand-green/25 text-[11px] font-bold text-brand-ink">${f}</span>
+                `).join('')}
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                ${t.grammarFocus.examples.map(ex => `
+                  <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-brand-green/20 text-xs text-brand-ink">
+                    <span class="italic">"${ex}"</span>
+                    <button type="button" onclick="speak('${esc(ex)}')" class="audio-btn w-6 h-6 rounded-md bg-brand-greenSoft text-brand-green hover:bg-brand-green hover:text-white shrink-0 flex items-center justify-center transition" title="Nghe ví dụ">
+                      <i class="fa-solid fa-volume-high text-[10px]"></i>
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-brand-line space-y-2">
+            <div class="flex flex-wrap gap-1.5">
+              ${t.keywords.map(k => `
+                <button type="button" onclick="speak('${esc(k.en)}')" class="audio-btn px-2.5 py-1 rounded-lg border border-brand-line bg-white hover:border-brand-green text-xs transition">
+                  <span class="font-semibold text-brand-green">${k.en}</span>
+                  <span class="text-brand-muted">· ${k.vi}</span>
+                </button>
+              `).join('')}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-brand-muted">
+              <span><strong class="text-brand-ink">Mẫu câu:</strong> ${t.structures}</span>
+              <span class="font-semibold text-brand-orange">${t.grammar}</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderGrammarCheatSheet() {
+      const box = document.getElementById('grammarCheatSheetList');
+      if (!box) return;
+      box.innerHTML = TOPICS.map((t, idx) => `
+        <div class="p-3.5 rounded-xl border border-brand-line bg-brand-canvas space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onclick="goToSlide(${idx + 1})" class="text-left font-extrabold text-xs sm:text-sm text-brand-green hover:underline">
+              Chủ đề ${t.num}: ${t.grammarFocus.tenseName}
+            </button>
+            <button type="button" onclick="copyGrammarToBoard(${idx}, 10)" class="text-[11px] font-semibold text-brand-orange hover:underline">
+              + Chép lên bảng
+            </button>
+          </div>
+          <p class="text-xs text-brand-ink leading-relaxed">${t.grammarFocus.rule}</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${t.grammarFocus.formulas.map(f => `
+              <span class="px-2 py-0.5 rounded-md bg-white border border-brand-line text-[11px] font-semibold text-brand-ink">${f}</span>
+            `).join('')}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-[11px] text-brand-muted">
+            ${t.grammarFocus.examples.map(ex => `
+              <button type="button" onclick="speak('${esc(ex)}')" class="audio-btn italic text-left hover:text-brand-green">
+                <i class="fa-solid fa-volume-high text-[10px] mr-1 text-brand-orange"></i>"${ex}"
+              </button>
+            `).join(' • ')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    let slides = [];
+    let currentSlide = 0;
+
+    function syncChrome() {
+      if (!slides.length) return;
+      document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${slides.length}`;
+      document.getElementById('prevBtn').disabled = currentSlide === 0;
+      document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+
+      document.querySelectorAll('[data-idx-btn]').forEach((btn, i) => {
+        btn.className = i === currentSlide
+          ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap transition bg-brand-green text-white'
+          : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition bg-slate-50 text-brand-muted hover:text-brand-ink border border-brand-line';
+      });
+
+      document.querySelectorAll('[data-drawer-btn]').forEach((btn, i) => {
+        btn.className = i === currentSlide
+          ? 'w-full text-left px-3 py-2.5 rounded-xl border border-brand-green bg-brand-greenSoft transition flex items-center justify-between gap-2'
+          : 'w-full text-left px-3 py-2.5 rounded-xl border border-brand-line hover:border-brand-green/50 transition flex items-center justify-between gap-2';
+      });
+
+      const dots = Array.from(document.getElementById('dotStrip')?.children || []);
+      dots.forEach((d, i) => {
+        d.className = `h-2 rounded-full transition-all ${i === currentSlide ? 'w-7 bg-brand-orange' : 'w-2 bg-slate-300 hover:bg-slate-400'}`;
+      });
+      requestAnimationFrame(() => resizeBoard(currentSlide));
+    }
+
+    function setMode(mode) {
+      document.body.classList.remove('mode-lecture', 'mode-board');
+      if (mode === 'lecture') document.body.classList.add('mode-lecture');
+      if (mode === 'board') document.body.classList.add('mode-board');
+
+      const activeCls = 'px-2.5 py-1 rounded-md bg-brand-green text-white transition';
+      const idleCls = 'px-2.5 py-1 rounded-md text-brand-muted hover:text-brand-ink transition';
+      const splitBtn = document.getElementById('modeSplitBtn');
+      const lectureBtn = document.getElementById('modeLectureBtn');
+      const boardBtn = document.getElementById('modeBoardBtn');
+
+      if (splitBtn) splitBtn.className = mode === 'split' ? activeCls : idleCls;
+      if (lectureBtn) lectureBtn.className = mode === 'lecture' ? activeCls : idleCls;
+      if (boardBtn) boardBtn.className = mode === 'board' ? activeCls : idleCls;
+
+      requestAnimationFrame(() => resizeBoard(currentSlide));
+    }
+
+    function buildDots() {
+      const strip = document.getElementById('dotStrip');
+      if (!strip) return;
+      strip.innerHTML = slides.map((_, i) => `
+        <button type="button" onclick="goToSlide(${i})" title="${SLIDE_META[i]?.label || `Slide ${i + 1}`}" class="h-2 w-2 rounded-full bg-slate-300 hover:bg-slate-400 transition-all"></button>
+      `).join('');
+    }
+
+    function goToSlide(next) {
+      if (!slides.length || next < 0 || next >= slides.length || next === currentSlide) return;
+      const anim = next > currentSlide ? 'flip-next' : 'flip-prev';
+      slides[currentSlide].classList.remove('active', 'flip-next', 'flip-prev');
+      currentSlide = next;
+      const el = slides[currentSlide];
+      el.classList.add('active', anim);
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (_) {}
+      syncChrome();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeIndexDrawer(); return; }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goToSlide(currentSlide + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(currentSlide - 1); }
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    }
+    document.addEventListener('fullscreenchange', () => {
+      const icon = document.getElementById('fsIcon');
+      if (icon) icon.className = document.fullscreenElement ? 'fa-solid fa-compress text-xs' : 'fa-solid fa-expand text-xs';
+      requestAnimationFrame(() => resizeBoard(currentSlide));
+    });
+
+    /* Flashcards */
+    const ALL_CARDS = TOPICS.flatMap(t => t.keywords.map(k => ({ topic: t.num, label: `Chủ đề ${t.num}`, ...k })));
+    let currentFlashcards = [...ALL_CARDS];
+    let fcIndex = 0;
+
+    function filterFlashcards() {
+      const v = document.getElementById('fcTopicFilter').value;
+      currentFlashcards = v === 'all' ? [...ALL_CARDS] : ALL_CARDS.filter(c => c.topic === Number(v));
+      fcIndex = 0;
+      document.getElementById('fcCardInner')?.classList.remove('is-flipped');
+      renderFlashcard();
+    }
+    function renderFlashcard() {
+      const c = currentFlashcards[fcIndex];
+      if (!c) return;
+      document.getElementById('fcBadge').textContent = c.label;
+      document.getElementById('fcEn').textContent = c.en;
+      document.getElementById('fcVi').textContent = c.vi;
+      document.getElementById('fcEx').textContent = c.ex;
+      document.getElementById('fcCounter').textContent = `${fcIndex + 1} / ${currentFlashcards.length}`;
+    }
+    function flipFlashcard() { document.getElementById('fcCardInner')?.classList.toggle('is-flipped'); }
+    function nextFlashcard() { document.getElementById('fcCardInner')?.classList.remove('is-flipped'); fcIndex = (fcIndex + 1) % currentFlashcards.length; renderFlashcard(); }
+    function prevFlashcard() { document.getElementById('fcCardInner')?.classList.remove('is-flipped'); fcIndex = (fcIndex - 1 + currentFlashcards.length) % currentFlashcards.length; renderFlashcard(); }
+    function shuffleFlashcards() {
+      for (let i = currentFlashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentFlashcards[i], currentFlashcards[j]] = [currentFlashcards[j], currentFlashcards[i]];
+      }
+      fcIndex = 0;
+      document.getElementById('fcCardInner')?.classList.remove('is-flipped');
+      renderFlashcard();
+    }
+
+    /* Role-play */
+    let currentRpQuestion = '';
+    let rpSeconds = 180;
+    let rpTimer = null;
+
+    function spinRoleplay() {
+      const t = TOPICS[Math.floor(Math.random() * TOPICS.length)];
+      const q = t.questions[Math.floor(Math.random() * t.questions.length)];
+      currentRpQuestion = q;
+      document.getElementById('rpBadge').textContent = `Chủ đề ${t.num}`;
+      document.getElementById('rpQuestion').textContent = `"${q}"`;
+      document.getElementById('rpKeywords').textContent = `Từ khóa: ${t.keywords.map(k => k.en).join(' • ')}`;
+      document.getElementById('rpSpeakBtn').classList.remove('hidden');
+    }
+    function renderRpTimer() {
+      const m = String(Math.floor(rpSeconds / 60)).padStart(2, '0');
+      const s = String(rpSeconds % 60).padStart(2, '0');
+      const el = document.getElementById('rpTimer');
+      if (el) el.textContent = `${m}:${s}`;
+    }
+    function toggleRpTimer() {
+      const btn = document.getElementById('rpTimerBtn');
+      if (rpTimer) {
+        clearInterval(rpTimer); rpTimer = null;
+        btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Tiếp tục';
+      } else {
+        btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i> Tạm dừng';
+        rpTimer = setInterval(() => {
+          if (rpSeconds > 0) { rpSeconds--; renderRpTimer(); }
+          else { clearInterval(rpTimer); rpTimer = null; btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i> Hết giờ'; }
+        }, 1000);
+      }
+    }
+    function resetRpTimer() {
+      clearInterval(rpTimer); rpTimer = null; rpSeconds = 180; renderRpTimer();
+      document.getElementById('rpTimerBtn').innerHTML = '<i class="fa-solid fa-play mr-1"></i> Bắt đầu';
+    }
+
+    /* Homework Exercises 1–3 */
+    const BANK = ['move in', 'unpacking', 'nervous', 'forward to', 'give me a hand', 'in a rush', 'suggestion'];
+    const EX1 = [
+      { t: '1. When did your family ___?', ans: 'move in' },
+      { t: "2. We're still ___ our boxes.", ans: 'unpacking' },
+      { t: '3. First day! I feel a little ___.', ans: 'nervous' },
+      { t: '4. Looking ___ to working with you.', ans: 'forward to' },
+      { t: '5. Could you ___ with this box?', ans: 'give me a hand' },
+      { t: "6. Sorry, I'm ___ right now.", ans: 'in a rush' },
+      { t: '7. One small ___ is to speak slower.', ans: 'suggestion' }
+    ];
+    const EX2 = [
+      { t: '1. Would you mind ___ this email?', opts: ['to help', 'helping', 'help'], ans: 'helping' },
+      { t: '2. Tell me where ___.', opts: ['is the restroom', 'the restroom is'], ans: 'the restroom is' },
+      { t: '3. Looking forward to ___ the team.', opts: ['meet', 'meeting', 'met'], ans: 'meeting' },
+      { t: '4. Maybe you ___ make the font bigger.', opts: ['could', 'mind', 'should to'], ans: 'could' },
+      { t: '5. We ___ here last weekend.', opts: ['move', 'moved', 'are moving'], ans: 'moved' }
+    ];
+    const EX3 = [
+      { t: '1. Settling in okay?', ans: 'c' },
+      { t: '2. Met the team yet?', ans: 'a' },
+      { t: '3. Give me a hand?', ans: 'd' },
+      { t: '4. Where is the room?', ans: 'b' },
+      { t: '5. Thoughts on my idea?', ans: 'e' }
+    ];
+
+    function renderHomework() {
+      const box = document.getElementById('hwContainer');
+      if (!box) return;
+      box.innerHTML = `
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-brand-green">Bài 1: Điền từ (${BANK.join(' • ')})</div>
+          ${EX1.map((x, i) => `
+            <div id="ex1-${i}" class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg border border-brand-line bg-brand-canvas">
+              <span>${x.t}</span>
+              <select id="ex1s-${i}" class="border border-brand-line rounded-md px-2 py-1 bg-white font-semibold text-xs">
+                <option value="">-- chọn --</option>
+                ${BANK.map(w => `<option value="${w}">${w}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-brand-green">Bài 2: Ngữ pháp</div>
+          ${EX2.map((x, i) => `
+            <div id="ex2-${i}" class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg border border-brand-line bg-brand-canvas">
+              <span>${x.t}</span>
+              <div class="flex flex-wrap gap-2">
+                ${x.opts.map(o => `<label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="ex2r-${i}" value="${o}" class="accent-brand-green"> ${o}</label>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-brand-orange">Bài 3: Nối câu (a: manager • b: elevator • c: friendly • d: happy to help • e: shorter)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            ${EX3.map((x, i) => `
+              <div id="ex3-${i}" class="flex items-center justify-between gap-2 p-2 rounded-lg border border-brand-line bg-brand-canvas">
+                <span>${x.t}</span>
+                <select id="ex3s-${i}" class="border border-brand-line rounded-md px-2 py-1 bg-white font-semibold text-xs">
+                  <option value="">--</option>
+                  ${['a', 'b', 'c', 'd', 'e'].map(l => `<option value="${l}">${l}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkHomework() {
+      let score = 0;
+      EX1.forEach((x, i) => {
+        const ok = document.getElementById(`ex1s-${i}`).value === x.ans;
+        if (ok) score++;
+        document.getElementById(`ex1-${i}`).className = `flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg border ${ok ? 'border-emerald-500 bg-emerald-50' : 'border-red-300 bg-red-50'}`;
+      });
+      EX2.forEach((x, i) => {
+        const picked = document.querySelector(`input[name="ex2r-${i}"]:checked`)?.value;
+        const ok = picked === x.ans;
+        if (ok) score++;
+        document.getElementById(`ex2-${i}`).className = `flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg border ${ok ? 'border-emerald-500 bg-emerald-50' : 'border-red-300 bg-red-50'}`;
+      });
+      EX3.forEach((x, i) => {
+        const ok = document.getElementById(`ex3s-${i}`).value === x.ans;
+        if (ok) score++;
+        document.getElementById(`ex3-${i}`).className = `flex items-center justify-between gap-2 p-2 rounded-lg border ${ok ? 'border-emerald-500 bg-emerald-50' : 'border-red-300 bg-red-50'}`;
+      });
+      document.getElementById('hwScore').textContent = `Điểm: ${score} / 17`;
+    }
+    function resetHomework() {
+      renderHomework();
+      document.getElementById('hwScore').textContent = 'Điểm: 0 / 17';
+    }
+    function toggleAnswerKey() {
+      const box = document.getElementById('answerKeyBox');
+      const hidden = box.classList.toggle('hidden');
+      document.getElementById('keyLabel').textContent = hidden ? 'Hiện đáp án GV' : 'Ẩn đáp án GV';
+      document.getElementById('keyIcon').className = hidden ? 'fa-solid fa-eye mr-1' : 'fa-solid fa-eye-slash mr-1';
+    }
+
+    /* Per-slide Magnetic Glassboard (Bảng trắng GV) */
+    const STORAGE_KEY = 'ecv_editorial_boards_v2';
+    const boardData = Array.from({ length: 11 }, () => ({ strokes: [], note: '' }));
+    const boardRefs = [];
+    let tool = 'pen', color = '#1B5E20', size = 3.5;
+
+    const SAMPLE_NOTES = [
+      'ECV Edu Center • Warm-up (10m) → 5 Topics → Role-play → Wrap-up',
+      TOPICS[0].sampleNote, TOPICS[1].sampleNote, TOPICS[2].sampleNote, TOPICS[3].sampleNote, TOPICS[4].sampleNote,
+      'Flashcards: Click to flip • Practice 0.75x slow pronunciation',
+      'Role-play: 3 min timer • Require different response each turn',
+      'Homework 1–3: Check Past Simple, Indirect Q, Would you mind',
+      'Review: Would you mind + V-ing • Could you tell me where + S + V',
+      'Grammar Cheat-Sheet • All 5 Topics Summary'
+    ];
+
+    function formatGrammarSummary(topicIdx) {
+      const t = TOPICS[topicIdx];
+      return [
+        `[Chủ đề ${t.num}] ${t.grammarFocus.tenseName}`,
+        `Công thức: ${t.grammarFocus.formulas.join(' | ')}`,
+        `Ví dụ: ${t.grammarFocus.examples.join(' / ')}`
+      ].join('\n');
+    }
+
+    function drawTextOnBoard(boardIdx, lines) {
+      const r = boardRefs[boardIdx];
+      const w = r?.surface.clientWidth || 520;
+      const h = r?.surface.clientHeight || 320;
+      const baseY = 38 + ((boardData[boardIdx].strokes.length % 4) * 86);
+      const startX = 22 / w;
+      lines.forEach((line, i) => {
+        const y = Math.min(0.92, (baseY + i * 20) / h);
+        boardData[boardIdx].strokes.push({
+          tool: 'text',
+          color: i === 0 ? '#1B5E20' : '#0F172A',
+          size: i === 0 ? 15 : 13,
+          text: line,
+          pts: [{ x: startX, y }]
+        });
+      });
+      drawBoard(boardIdx);
+    }
+
+    function copyGrammarToBoard(topicIdx, targetBoardIdx) {
+      const t = TOPICS[topicIdx];
+      const summary = formatGrammarSummary(topicIdx);
+      const cur = (boardData[targetBoardIdx].note || '').trim();
+      boardData[targetBoardIdx].note = cur ? `${cur}\n${summary}` : summary;
+      const ref = boardRefs[targetBoardIdx];
+      if (ref?.noteEl) ref.noteEl.value = boardData[targetBoardIdx].note;
+      drawTextOnBoard(targetBoardIdx, [
+        `CĐ ${t.num}: ${t.grammarFocus.tenseName}`,
+        t.grammarFocus.formulas[0] || '',
+        t.grammarFocus.examples[0] || ''
+      ].filter(Boolean));
+      saveBoard(targetBoardIdx);
+    }
+
+    function copyAllGrammarToBoard(targetBoardIdx) {
+      const all = TOPICS.map((_, i) => formatGrammarSummary(i)).join('\n\n');
+      boardData[targetBoardIdx].note = all;
+      const ref = boardRefs[targetBoardIdx];
+      if (ref?.noteEl) ref.noteEl.value = all;
+      drawTextOnBoard(targetBoardIdx, TOPICS.map(t => `CĐ ${t.num}: ${t.grammarFocus.formulas[0]}`));
+      saveBoard(targetBoardIdx);
+    }
+
+    const ECV_USERS_KEY = 'ecv_registered_users_v1';
+    const ECV_SESSION_KEY = 'ecv_active_session_v1';
+    const ECV_DATA_EMAIL = 'ecveducenter@gmail.com';
+
+    async function ecvHashPassword(password) {
+      if (window.crypto?.subtle) {
+        const bytes = new TextEncoder().encode(password);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return btoa(unescape(encodeURIComponent(password)));
+    }
+
+    function ecvUsers() {
+      try { return JSON.parse(localStorage.getItem(ECV_USERS_KEY) || '{}'); }
+      catch (_) { return {}; }
+    }
+
+    function ecvSaveUsers(users) {
+      localStorage.setItem(ECV_USERS_KEY, JSON.stringify(users));
+    }
+
+    function ecvSetMessage(text, isError = true) {
+      const el = document.getElementById('authMessage');
+      if (!el) return;
+      el.textContent = text;
+      el.className = `mt-3 min-h-5 text-center text-xs font-semibold ${isError ? 'text-red-600' : 'text-brand-green'}`;
+    }
+
+    function ecvSwitchAuthTab(tab) {
+      const login = tab === 'login';
+      document.getElementById('loginForm').classList.toggle('hidden', !login);
+      document.getElementById('registerForm').classList.toggle('hidden', login);
+      const loginTab = document.getElementById('authLoginTab');
+      const registerTab = document.getElementById('authRegisterTab');
+      loginTab.className = login
+        ? 'rounded-lg py-2 text-sm font-bold bg-white text-brand-green shadow-sm'
+        : 'rounded-lg py-2 text-sm font-bold text-brand-muted';
+      registerTab.className = !login
+        ? 'rounded-lg py-2 text-sm font-bold bg-white text-brand-green shadow-sm'
+        : 'rounded-lg py-2 text-sm font-bold text-brand-muted';
+      ecvSetMessage('');
+    }
+
+    async function ecvSendLead(payload) {
+      try {
+        const response = await fetch(`https://formsubmit.co/ajax/${ECV_DATA_EMAIL}`, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            _subject: payload.event === 'registration' ? 'Đăng ký học viên mới - ECV Edu Center' : 'Hoạt động đăng nhập - ECV Edu Center',
+            _template: 'table',
+            ...payload
+          })
+        });
+        if (!response.ok) throw new Error('Email submission failed');
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function ecvHideAuth(user) {
+      document.getElementById('authScreen').classList.add('hidden');
+      document.getElementById('accountName').textContent = user.name || user.email;
+    }
+
+    function ecvInitAuth() {
+      document.getElementById('authLoginTab').addEventListener('click', () => ecvSwitchAuthTab('login'));
+      document.getElementById('authRegisterTab').addEventListener('click', () => ecvSwitchAuthTab('register'));
+
+      document.getElementById('registerForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('registerName').value.trim();
+        const email = document.getElementById('registerEmail').value.trim().toLowerCase();
+        const phone = document.getElementById('registerPhone').value.trim();
+        const password = document.getElementById('registerPassword').value;
+        if (!name || !email || !phone || password.length < 6) {
+          ecvSetMessage('Vui lòng nhập đầy đủ thông tin hợp lệ.');
+          return;
+        }
+
+        const users = ecvUsers();
+        if (users[email]) {
+          ecvSetMessage('Email này đã được đăng ký. Vui lòng đăng nhập.');
+          return;
+        }
+
+        const passwordHash = await ecvHashPassword(password);
+        users[email] = { name, email, phone, passwordHash, consent: true, createdAt: new Date().toISOString() };
+        ecvSaveUsers(users);
+        const user = users[email];
+        localStorage.setItem(ECV_SESSION_KEY, JSON.stringify({ name: user.name, email: user.email }));
+
+        const sent = await ecvSendLead({
+          event: 'registration',
+          name,
+          email,
+          phone,
+          consent: 'Có',
+          registeredAt: user.createdAt,
+          page: location.href
+        });
+        ecvHideAuth(user);
+        ecvSetMessage(sent ? 'Tạo tài khoản thành công.' : 'Tài khoản đã tạo trên thiết bị này.', false);
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+        const password = document.getElementById('loginPassword').value;
+        const user = ecvUsers()[email];
+        if (!user) {
+          ecvSetMessage('Không tìm thấy tài khoản. Vui lòng đăng ký.');
+          return;
+        }
+        if (await ecvHashPassword(password) !== user.passwordHash) {
+          ecvSetMessage('Mật khẩu chưa đúng.');
+          return;
+        }
+
+        const session = { name: user.name, email: user.email, loginAt: new Date().toISOString() };
+        localStorage.setItem(ECV_SESSION_KEY, JSON.stringify(session));
+        ecvSendLead({ event: 'login', name: user.name, email: user.email, phone: user.phone, loginAt: session.loginAt, page: location.href });
+        ecvHideAuth(user);
+      });
+
+      try {
+        const session = JSON.parse(localStorage.getItem(ECV_SESSION_KEY) || 'null');
+        if (session?.email) ecvHideAuth(session);
+        else ecvSwitchAuthTab('login');
+      } catch (_) {
+        ecvSwitchAuthTab('login');
+      }
+    }
+
+    function showAuthScreen() {
+      let session = null;
+      try { session = JSON.parse(localStorage.getItem(ECV_SESSION_KEY) || 'null'); } catch (_) {}
+      if (session?.email) {
+        if (!confirm(`Đăng xuất tài khoản ${session.email}?`)) return;
+        localStorage.removeItem(ECV_SESSION_KEY);
+        document.getElementById('accountName').textContent = 'Tài khoản';
+      }
+      document.getElementById('authScreen').classList.remove('hidden');
+      ecvSwitchAuthTab('login');
+    }
+
+    function loadBoards() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (Array.isArray(raw)) {
+          raw.slice(0, 11).forEach((item, i) => {
+            if (item) {
+              boardData[i].strokes = Array.isArray(item.strokes) ? item.strokes : [];
+              boardData[i].note = typeof item.note === 'string' ? item.note : '';
+            }
+          });
+        }
+      } catch (_) {}
+    }
+
+    function saveBoard(idx) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(boardData)); } catch (_) {}
+      const ref = boardRefs[idx];
+      if (!ref) return;
+      ref.saved.classList.remove('opacity-0');
+      clearTimeout(ref._t);
+      ref._t = setTimeout(() => ref.saved.classList.add('opacity-0'), 1200);
+    }
+
+    function initBoards() {
+      document.querySelectorAll('.board-pane').forEach((pane, idx) => {
+        pane.className = 'board-pane bg-white border border-brand-line rounded-2xl overflow-hidden flex flex-col shadow-xs';
+        pane.innerHTML = `
+          <div class="px-3.5 py-2.5 border-b border-brand-line flex flex-wrap items-center justify-between gap-2 bg-white">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+              <span class="text-xs font-bold text-brand-ink">Bảng trắng GV</span>
+              <span class="wb-saved text-[10px] font-semibold text-brand-green opacity-0 transition-opacity">Đã lưu</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-t="pen" class="wb-t w-7 h-7 rounded-lg border border-brand-green bg-brand-green text-white text-xs flex items-center justify-center" title="Bút"><i class="fa-solid fa-pen"></i></button>
+              <button type="button" data-t="hi" class="wb-t w-7 h-7 rounded-lg border border-brand-line text-brand-muted text-xs flex items-center justify-center" title="Dạ quang"><i class="fa-solid fa-highlighter"></i></button>
+              <button type="button" data-t="er" class="wb-t w-7 h-7 rounded-lg border border-brand-line text-brand-muted text-xs flex items-center justify-center" title="Tẩy"><i class="fa-solid fa-eraser"></i></button>
+              <span class="w-px h-4 bg-brand-line mx-0.5"></span>
+              <button type="button" data-c="#1B5E20" class="wb-c w-4 h-4 rounded-full bg-[#1B5E20] ring-2 ring-offset-1 ring-brand-green" title="Xanh"></button>
+              <button type="button" data-c="#EA580C" class="wb-c w-4 h-4 rounded-full bg-[#EA580C]" title="Cam"></button>
+              <button type="button" data-c="#0F172A" class="wb-c w-4 h-4 rounded-full bg-[#0F172A]" title="Đen"></button>
+              <button type="button" data-c="#DC2626" class="wb-c w-4 h-4 rounded-full bg-[#DC2626]" title="Đỏ"></button>
+              <select class="wb-s ml-1 text-[11px] font-semibold border border-brand-line rounded-md px-1.5 py-0.5 bg-slate-50">
+                <option value="2">Mảnh</option>
+                <option value="3.5" selected>Vừa</option>
+                <option value="8">Đậm</option>
+              </select>
+              <button type="button" class="wb-undo w-7 h-7 rounded-lg border border-brand-line hover:bg-slate-50 text-xs text-brand-ink" title="Hoàn tác"><i class="fa-solid fa-rotate-left"></i></button>
+              <button type="button" class="wb-clear w-7 h-7 rounded-lg border border-red-200 hover:bg-red-50 text-xs text-red-600" title="Xóa bảng"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+
+          <div class="board-surface">
+            <canvas class="board-canvas"></canvas>
+          </div>
+
+          <div class="p-3 border-t border-brand-line bg-brand-canvas space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-semibold text-brand-muted">Ghi chú giảng dạy</span>
+              <button type="button" class="wb-sample text-[11px] font-semibold text-brand-orange hover:underline">
+                + Chèn mẫu ngữ pháp
+              </button>
+            </div>
+            <textarea rows="2" placeholder="Viết nhanh cấu trúc, lỗi phát âm hoặc ví dụ cho slide này..." class="wb-note w-full text-xs bg-white border border-brand-line rounded-xl px-3 py-2 text-brand-ink focus:outline-none focus:border-brand-green resize-none"></textarea>
+          </div>
+        `;
+
+        const surface = pane.querySelector('.board-surface');
+        const canvas = pane.querySelector('.board-canvas');
+        const ctx = canvas.getContext('2d');
+        const noteEl = pane.querySelector('.wb-note');
+        const saved = pane.querySelector('.wb-saved');
+
+        noteEl.value = boardData[idx].note || '';
+        noteEl.addEventListener('input', () => { boardData[idx].note = noteEl.value; saveBoard(idx); });
+
+        pane.querySelectorAll('.wb-t').forEach(b => b.addEventListener('click', () => { tool = b.dataset.t; syncBoardTools(); }));
+        pane.querySelectorAll('.wb-c').forEach(b => b.addEventListener('click', () => { color = b.dataset.c; if (tool === 'er') tool = 'pen'; syncBoardTools(); }));
+        pane.querySelector('.wb-s').addEventListener('change', e => { size = Number(e.target.value); });
+        pane.querySelector('.wb-undo').addEventListener('click', () => { boardData[idx].strokes.pop(); drawBoard(idx); saveBoard(idx); });
+        pane.querySelector('.wb-clear').addEventListener('click', () => {
+          boardData[idx].strokes = []; boardData[idx].note = ''; noteEl.value = ''; drawBoard(idx); saveBoard(idx);
+        });
+        pane.querySelector('.wb-sample').addEventListener('click', () => {
+          const cur = noteEl.value.trim();
+          noteEl.value = cur ? `${cur}\n${SAMPLE_NOTES[idx]}` : SAMPLE_NOTES[idx];
+          boardData[idx].note = noteEl.value;
+          saveBoard(idx);
+        });
+
+        let activeStroke = null;
+        const pt = e => {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width || 1))),
+            y: Math.max(0, Math.min(1, (e.clientY - r.top) / (r.height || 1)))
+          };
+        };
+
+        canvas.addEventListener('pointerdown', e => {
+          canvas.setPointerCapture(e.pointerId);
+          activeStroke = { tool, color, size, pts: [pt(e)] };
+          boardData[idx].strokes.push(activeStroke);
+          drawBoard(idx);
+        });
+        canvas.addEventListener('pointermove', e => {
+          if (!activeStroke) return;
+          activeStroke.pts.push(pt(e));
+          drawBoard(idx);
+        });
+        const endStroke = () => { if (!activeStroke) return; activeStroke = null; saveBoard(idx); };
+        canvas.addEventListener('pointerup', endStroke);
+        canvas.addEventListener('pointercancel', endStroke);
+
+        boardRefs[idx] = { pane, surface, canvas, ctx, noteEl, saved };
+      });
+    }
+
+    function syncBoardTools() {
+      boardRefs.forEach(r => {
+        if (!r) return;
+        r.pane.querySelectorAll('.wb-t').forEach(b => {
+          const on = b.dataset.t === tool;
+          b.className = `wb-t w-7 h-7 rounded-lg border text-xs flex items-center justify-center ${on ? 'border-brand-green bg-brand-green text-white' : 'border-brand-line text-brand-muted'}`;
+        });
+        r.pane.querySelectorAll('.wb-c').forEach(b => {
+          const on = b.dataset.c === color && tool !== 'er';
+          b.className = `wb-c w-4 h-4 rounded-full ${on ? 'ring-2 ring-offset-1 ring-brand-green' : ''}`;
+          b.style.backgroundColor = b.dataset.c;
+        });
+      });
+    }
+
+    function resizeBoard(idx) {
+      const r = boardRefs[idx];
+      if (!r) return;
+      const w = r.surface.clientWidth;
+      const h = r.surface.clientHeight;
+      if (!w || !h) return;
+      const dpr = window.devicePixelRatio || 1;
+      r.canvas.width = Math.round(w * dpr);
+      r.canvas.height = Math.round(h * dpr);
+      r.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawBoard(idx);
+    }
+
+    function drawBoard(idx) {
+      const r = boardRefs[idx];
+      if (!r) return;
+      const w = r.surface.clientWidth;
+      const h = r.surface.clientHeight;
+      const ctx = r.ctx;
+      ctx.clearRect(0, 0, w, h);
+
+      (boardData[idx].strokes || []).forEach(s => {
+        if (!s.pts?.length) return;
+        ctx.save();
+        if (s.tool === 'text' && s.text) {
+          ctx.font = `700 ${s.size || 13}px "Be Vietnam Pro", sans-serif`;
+          ctx.fillStyle = s.color || '#1B5E20';
+          ctx.fillText(s.text, s.pts[0].x * w, s.pts[0].y * h);
+          ctx.restore();
+          return;
+        }
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        if (s.tool === 'er') {
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = '#000';
+          ctx.lineWidth = s.size * 3.4;
+        } else if (s.tool === 'hi') {
+          ctx.globalCompositeOperation = 'multiply';
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = 0.28;
+          ctx.lineWidth = s.size * 3.6;
+        } else {
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = s.size;
+        }
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0].x * w, s.pts[0].y * h);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x * w, s.pts[i].y * h);
+        if (s.pts.length === 1) ctx.lineTo(s.pts[0].x * w + 0.1, s.pts[0].y * h + 0.1);
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function bootApp() {
+      slides = Array.from(document.querySelectorAll('#stage .slide'));
+      const steps = [
+        ecvInitAuth,
+        loadBoards,
+        renderSlideIndex,
+        renderTopics,
+        renderGrammarCheatSheet,
+        renderFlashcard,
+        renderRpTimer,
+        renderHomework,
+        initBoards,
+        buildDots,
+        syncChrome
+      ];
+      steps.forEach(fn => { try { fn(); } catch (_) {} });
+    }
+
+    window.addEventListener('resize', () => requestAnimationFrame(() => resizeBoard(currentSlide)));
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
