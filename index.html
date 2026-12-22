@@ -179,6 +179,8 @@
       color: #475569;
     }
     .password-toggle:hover { background: #F1F5F9; color: #1B5E20; }
+    .profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    @media (max-width: 640px) { .profile-grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -239,6 +241,31 @@
             <span class="block mb-1.5 text-xs font-bold text-brand-ink">Số điện thoại</span>
             <input id="registerPhone" class="auth-field" type="tel" autocomplete="tel" required placeholder="0xxxxxxxxx">
           </label>
+          <div class="profile-grid">
+            <label class="block">
+              <span class="block mb-1.5 text-xs font-bold text-brand-ink">Ngày sinh</span>
+              <input id="registerDob" class="auth-field" type="date" required>
+            </label>
+            <label class="block">
+              <span class="block mb-1.5 text-xs font-bold text-brand-ink">Trình độ</span>
+              <select id="registerLevel" class="auth-field" required>
+                <option value="">Chọn trình độ</option>
+                <option>Mới bắt đầu</option>
+                <option>Sơ cấp</option>
+                <option>Trung cấp</option>
+                <option>Trung cao cấp</option>
+                <option>Cao cấp</option>
+              </select>
+            </label>
+          </div>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Trường / Nơi làm việc</span>
+            <input id="registerOrganization" class="auth-field" type="text" required placeholder="Tên trường, công ty hoặc tự do">
+          </label>
+          <label class="block">
+            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mục tiêu học tiếng Anh</span>
+            <textarea id="registerGoal" class="auth-field min-h-20 resize-y" required placeholder="Ví dụ: Giao tiếp công việc, du lịch, thi IELTS..."></textarea>
+          </label>
           <label class="block">
             <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu</span>
             <div class="password-wrap">
@@ -290,6 +317,67 @@
       </div>
     </div>
   </div>
+
+  <!-- STUDENT PROFILE -->
+  <div id="profileBackdrop" class="fixed inset-0 z-[90] bg-slate-900/35 hidden" onclick="closeStudentProfile()"></div>
+  <aside id="profilePanel" class="fixed right-0 top-0 z-[95] h-full w-[420px] max-w-[94vw] translate-x-full bg-white border-l border-brand-line shadow-2xl transition-transform duration-200 flex flex-col">
+    <div class="h-14 px-4 border-b border-brand-line flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-id-card text-brand-green"></i>
+        <h2 class="text-sm font-extrabold text-brand-ink">Hồ sơ học viên</h2>
+      </div>
+      <button type="button" onclick="closeStudentProfile()" class="w-8 h-8 rounded-lg border border-brand-line text-brand-muted hover:bg-slate-50" title="Đóng">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+    </div>
+    <form id="profileForm" class="p-4 space-y-3 overflow-y-auto flex-1">
+      <div class="rounded-xl border border-brand-line bg-brand-greenSoft p-3">
+        <div class="text-xs text-brand-muted">Tài khoản đang đăng nhập</div>
+        <div id="profileAccountEmail" class="mt-1 text-sm font-bold text-brand-green break-all"></div>
+      </div>
+      <div class="profile-grid">
+        <label class="block">
+          <span class="block mb-1.5 text-xs font-bold text-brand-ink">Họ và tên</span>
+          <input id="profileName" class="auth-field" type="text" required minlength="2">
+        </label>
+        <label class="block">
+          <span class="block mb-1.5 text-xs font-bold text-brand-ink">Số điện thoại</span>
+          <input id="profilePhone" class="auth-field" type="tel" required>
+        </label>
+      </div>
+      <div class="profile-grid">
+        <label class="block">
+          <span class="block mb-1.5 text-xs font-bold text-brand-ink">Ngày sinh</span>
+          <input id="profileDob" class="auth-field" type="date" required>
+        </label>
+        <label class="block">
+          <span class="block mb-1.5 text-xs font-bold text-brand-ink">Trình độ</span>
+          <select id="profileLevel" class="auth-field" required>
+            <option>Mới bắt đầu</option>
+            <option>Sơ cấp</option>
+            <option>Trung cấp</option>
+            <option>Trung cao cấp</option>
+            <option>Cao cấp</option>
+          </select>
+        </label>
+      </div>
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-brand-ink">Trường / Nơi làm việc</span>
+        <input id="profileOrganization" class="auth-field" type="text" required>
+      </label>
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mục tiêu học tiếng Anh</span>
+        <textarea id="profileGoal" class="auth-field min-h-24 resize-y" required></textarea>
+      </label>
+      <p id="profileMessage" class="min-h-5 text-xs font-semibold text-center"></p>
+      <button type="submit" class="w-full rounded-xl bg-brand-green hover:bg-emerald-900 text-white py-3 text-sm font-bold transition">
+        <i class="fa-solid fa-floppy-disk mr-2"></i>Lưu hồ sơ học viên
+      </button>
+      <button type="button" onclick="logoutStudent()" class="w-full rounded-xl border border-brand-line bg-white hover:bg-slate-50 text-brand-ink py-3 text-sm font-bold transition">
+        <i class="fa-solid fa-right-from-bracket mr-2"></i>Đăng xuất
+      </button>
+    </form>
+  </aside>
 
   <!-- COMPACT 56px SINGLE-ROW TOP BAR -->
   <header class="h-14 sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-brand-line">
@@ -376,7 +464,7 @@
           <button id="modeBoardBtn" type="button" onclick="setMode('board')" class="px-2.5 py-1 rounded-md text-brand-muted hover:text-brand-ink transition">Ưu tiên bảng trắng</button>
         </div>
 
-        <button id="accountBtn" type="button" onclick="showAuthScreen()" class="h-8 max-w-32 px-2.5 rounded-lg border border-brand-line bg-white hover:bg-slate-50 text-brand-ink text-[11px] font-bold flex items-center gap-1.5 transition" title="Tài khoản">
+        <button id="accountBtn" type="button" onclick="openStudentProfile()" class="h-8 max-w-32 px-2.5 rounded-lg border border-brand-line bg-white hover:bg-slate-50 text-brand-ink text-[11px] font-bold flex items-center gap-1.5 transition" title="Hồ sơ học viên">
           <i class="fa-solid fa-user text-xs text-brand-green"></i>
           <span id="accountName" class="truncate">Tài khoản</span>
         </button>
@@ -1452,7 +1540,11 @@
           method: 'POST',
           headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            _subject: payload.event === 'registration' ? 'Đăng ký học viên mới - ECV Edu Center' : 'Hoạt động đăng nhập - ECV Edu Center',
+            _subject: payload.event === 'registration'
+              ? 'Đăng ký học viên mới - ECV Edu Center'
+              : payload.event === 'student_profile_update'
+                ? 'Cập nhật hồ sơ học viên - ECV Edu Center'
+                : 'Hoạt động tài khoản - ECV Edu Center',
             _template: 'table',
             _captcha: 'false',
             ...payload
@@ -1472,13 +1564,52 @@
         .join('%0D%0A');
       const subject = payload.event === 'registration'
         ? encodeURIComponent('Dang ky hoc vien moi - ECV Edu Center')
-        : encodeURIComponent('Du lieu tai khoan - ECV Edu Center');
+        : payload.event === 'student_profile_update'
+          ? encodeURIComponent('Cap nhat ho so hoc vien - ECV Edu Center')
+          : encodeURIComponent('Du lieu tai khoan - ECV Edu Center');
       window.location.href = `mailto:${ECV_DATA_EMAIL}?subject=${subject}&body=${fields}`;
     }
 
     function ecvHideAuth(user) {
       document.getElementById('authScreen').classList.add('hidden');
       document.getElementById('accountName').textContent = user.name || user.email;
+    }
+
+    function openStudentProfile() {
+      let session = null;
+      try { session = JSON.parse(localStorage.getItem(ECV_SESSION_KEY) || 'null'); } catch (_) {}
+
+      if (!session?.email) {
+        document.getElementById('authScreen').classList.remove('hidden');
+        ecvSwitchAuthTab('login');
+        return;
+      }
+
+      const user = ecvUsers()[session.email];
+      if (!user) return;
+      document.getElementById('profileAccountEmail').textContent = user.email;
+      document.getElementById('profileName').value = user.name || '';
+      document.getElementById('profilePhone').value = user.phone || '';
+      document.getElementById('profileDob').value = user.dob || '';
+      document.getElementById('profileLevel').value = user.level || 'Mới bắt đầu';
+      document.getElementById('profileOrganization').value = user.organization || '';
+      document.getElementById('profileGoal').value = user.goal || '';
+      document.getElementById('profileMessage').textContent = '';
+      document.getElementById('profileBackdrop').classList.remove('hidden');
+      document.getElementById('profilePanel').classList.remove('translate-x-full');
+    }
+
+    function closeStudentProfile() {
+      document.getElementById('profileBackdrop').classList.add('hidden');
+      document.getElementById('profilePanel').classList.add('translate-x-full');
+    }
+
+    function logoutStudent() {
+      localStorage.removeItem(ECV_SESSION_KEY);
+      closeStudentProfile();
+      document.getElementById('accountName').textContent = 'Tài khoản';
+      document.getElementById('authScreen').classList.remove('hidden');
+      ecvSwitchAuthTab('login');
     }
 
     function ecvInitAuth() {
@@ -1558,8 +1689,12 @@
         const name = document.getElementById('registerName').value.trim();
         const email = document.getElementById('registerEmail').value.trim().toLowerCase();
         const phone = document.getElementById('registerPhone').value.trim();
+        const dob = document.getElementById('registerDob').value;
+        const level = document.getElementById('registerLevel').value;
+        const organization = document.getElementById('registerOrganization').value.trim();
+        const goal = document.getElementById('registerGoal').value.trim();
         const password = document.getElementById('registerPassword').value;
-        if (!name || !email || !phone || password.length < 6) {
+        if (!name || !email || !phone || !dob || !level || !organization || !goal || password.length < 6) {
           ecvSetMessage('Vui lòng nhập đầy đủ thông tin hợp lệ.');
           return;
         }
@@ -1571,7 +1706,7 @@
         }
 
         const passwordHash = await ecvHashPassword(password);
-        users[email] = { name, email, phone, passwordHash, consent: true, createdAt: new Date().toISOString() };
+        users[email] = { name, email, phone, dob, level, organization, goal, passwordHash, consent: true, createdAt: new Date().toISOString() };
         ecvSaveUsers(users);
         const user = users[email];
         localStorage.setItem(ECV_SESSION_KEY, JSON.stringify({ name: user.name, email: user.email }));
@@ -1581,6 +1716,10 @@
           name,
           email,
           phone,
+          dob,
+          level,
+          organization,
+          goal,
           consent: 'Có',
           registeredAt: user.createdAt,
           page: location.href
@@ -1592,11 +1731,66 @@
             name,
             email,
             phone,
+            dob,
+            level,
+            organization,
+            goal,
             consent: 'Co',
             registeredAt: user.createdAt
           });
           alert('Trình gửi email đang mở. Hãy nhấn Gửi để chuyển thông tin đăng ký tới ecveducenter@gmail.com.');
         }
+      });
+
+      document.getElementById('profileForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        let session = null;
+        try { session = JSON.parse(localStorage.getItem(ECV_SESSION_KEY) || 'null'); } catch (_) {}
+        if (!session?.email) return;
+
+        const users = ecvUsers();
+        const user = users[session.email];
+        if (!user) return;
+
+        user.name = document.getElementById('profileName').value.trim();
+        user.phone = document.getElementById('profilePhone').value.trim();
+        user.dob = document.getElementById('profileDob').value;
+        user.level = document.getElementById('profileLevel').value;
+        user.organization = document.getElementById('profileOrganization').value.trim();
+        user.goal = document.getElementById('profileGoal').value.trim();
+        user.profileUpdatedAt = new Date().toISOString();
+        users[session.email] = user;
+        ecvSaveUsers(users);
+        localStorage.setItem(ECV_SESSION_KEY, JSON.stringify({ name: user.name, email: user.email }));
+        document.getElementById('accountName').textContent = user.name;
+
+        const sent = await ecvSendLead({
+          event: 'student_profile_update',
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          dob: user.dob,
+          level: user.level,
+          organization: user.organization,
+          goal: user.goal,
+          profileUpdatedAt: user.profileUpdatedAt,
+          page: location.href
+        });
+        if (!sent) ecvOpenEmailDraft({
+          event: 'student_profile_update',
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          dob: user.dob,
+          level: user.level,
+          organization: user.organization,
+          goal: user.goal,
+          profileUpdatedAt: user.profileUpdatedAt
+        });
+
+        const message = document.getElementById('profileMessage');
+        message.textContent = 'Đã lưu hồ sơ học viên.';
+        message.className = 'min-h-5 text-xs font-semibold text-center text-brand-green';
       });
 
       document.getElementById('loginForm').addEventListener('submit', async e => {
