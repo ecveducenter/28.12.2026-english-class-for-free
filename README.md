@@ -28,14 +28,13 @@ The API starts at `http://localhost:3000`. Serve the frontend with a local stati
 
 ## Deploy
 
-GitHub Pages can host the frontend but cannot run `server.js`. Deploy the API to Render or another Node host:
+GitHub Pages can host the frontend but cannot run `server.js`. This repository includes `render.yaml` for a Render Blueprint deployment:
 
-1. Push the project to GitHub. Do not commit `.env`.
-2. Create a Render Web Service from the repository. Use `npm install` as the build command and `npm start` as the start command.
-3. Configure all variables from `.env.example` in the host's environment. `APP_URL` must be the published frontend URL (including the repository path when using GitHub Pages). Set the rotated SMTP credential and Supabase secret only in the host's environment, not in GitHub.
-4. Deploy and verify `https://YOUR-API/health` returns `{ "ok": true, ... }`.
-5. Set `window.ECV_API_BASE` in `auth-v2.js` to the deployed API URL and redeploy the frontend.
-6. Enable GitHub Pages for the repository and add its URL to Supabase Authentication > URL Configuration (Site URL and Redirect URLs). Also set the same frontend origin in the backend's `APP_URL`.
+1. In Render, choose **New > Blueprint**, connect this repository, and let Render load `render.yaml`.
+2. Enter the requested Supabase URL, publishable key, secret key, and rotated SMTP credential in Render's environment prompt. Do not put them in GitHub.
+3. Deploy and verify `https://YOUR-API/health` returns `{ "ok": true, ... }`.
+4. Set `window.ECV_API_BASE` in `auth-v2.js` to the deployed API URL and push the frontend change.
+5. Add the GitHub Pages URL to Supabase Authentication > URL Configuration (Site URL and Redirect URLs).
 
 `APP_URL` accepts a comma-separated list of allowed frontend origins. The API also allows `http://localhost:5500` and `http://127.0.0.1:5500` for local testing.
 

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ecv-student-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: APP_URL
+        value: https://ecveducenter.github.io/28.12.2026-english-class-for-free/
+      - key: SMTP_HOST
+        value: ecv.edu.vn
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: SMTP_USER
+        value: contact@ecv.edu.vn
+      - key: SMTP_PASS
+        sync: false
+      - key: ADMIN_EMAIL
+        value: ecveducenter@gmail.com
