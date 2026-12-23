@@ -13,6 +13,8 @@ The existing 90-minute lesson slide deck is kept in `index.html`. Student accoun
 
 The API sends registration notifications to `ADMIN_EMAIL`; it does not email student passwords. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, and `SMTP_USER` using the sender mailbox provider's SMTP settings. For the ECV mailbox, use `ecv.edu.vn`, port `465`, TLS enabled, and `contact@ecv.edu.vn` as the sender. Set `ADMIN_EMAIL` to the inbox receiving notifications (for example, `ecveducenter@gmail.com`). Put the current mailbox SMTP credential in the ignored `.env` file or the backend host's environment only.
 
+On startup, the API verifies its SMTP connection and reports the result in the service logs. If a registration email fails, check those logs for the SMTP error code and response.
+
 ## Run locally
 
 Use Node.js 20 or newer:

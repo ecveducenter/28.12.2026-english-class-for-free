@@ -157,6 +157,24 @@ async function sendMail({ to, subject, text, html }) {
   });
 }
 
+function logMailFailure(context, error) {
+  const message = error instanceof Error ? error.message : 'Unknown mail error';
+  const safeMessage = message
+    .replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, '[redacted email]')
+    .slice(0, 200);
+
+  console.error(context, {
+    code: error?.code || 'UNKNOWN',
+    responseCode: error?.responseCode || null,
+    command: error?.command || null,
+    message: safeMessage
+  });
+}
+
+mailer.verify()
+  .then(() => console.info('SMTP connection verified'))
+  .catch(error => logMailFailure('SMTP verification failed', error));
+
 async function getUser(req) {
   const token = (req.headers.authorization || '')
     .replace(/^Bearer\s+/i, '');
@@ -295,15 +313,23 @@ ECV Edu Center`
       })
     ]);
 
-    if (!emailStatus(results)) {
-      console.error('Registration email failure');
+    const adminEmailSent = results[0].status === 'fulfilled';
+    const studentEmailSent = results[1].status === 'fulfilled';
+
+    if (!adminEmailSent) {
+      logMailFailure('Admin registration notification failed', results[0].reason);
+    }
+    if (!studentEmailSent) {
+      logMailFailure('Student registration confirmation failed', results[1].reason);
     }
 
     return res.status(201).json({
       ok: true,
       profile: safeProfile(row),
       accessToken: signed.session.access_token,
-      emailSent: emailStatus(results)
+      emailSent: adminEmailSent && studentEmailSent,
+      adminEmailSent,
+      studentEmailSent
     });
 
   } catch (error) {

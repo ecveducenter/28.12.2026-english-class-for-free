@@ -104,7 +104,13 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
         if (result.accessToken) localStorage.setItem(TOKEN_KEY, result.accessToken);
         showApp(result.profile);
         document.getElementById('registerForm').reset();
-        alert(result.emailSent ? 'Đăng ký thành công! ECV đã nhận thông báo và email xác nhận đã được gửi.' : 'Tài khoản đã được tạo thành công, nhưng email chưa gửi được. ECV cần kiểm tra cấu hình SMTP.');
+        const adminEmailSent = result.adminEmailSent ?? result.emailSent;
+        const studentEmailSent = result.studentEmailSent ?? result.emailSent;
+        const messages = [adminEmailSent
+          ? 'ECV đã nhận thông báo đăng ký.'
+          : 'Tài khoản đã tạo nhưng email thông báo cho ECV chưa gửi được.'];
+        if (!studentEmailSent) messages.push('Email xác nhận cho bạn cũng chưa gửi được.');
+        alert(`Đăng ký thành công! ${messages.join(' ')}`);
       } catch (error) {
         setMessage(error.message || 'Đăng ký chưa thành công.');
       } finally {
