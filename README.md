@@ -24,7 +24,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-The API starts at `http://localhost:3000`. Serve the frontend with a local static server on port 5500 (for example `npx serve -l 5500 .`). The local origin is allowed by the API CORS configuration.
+The API starts at `http://localhost:3000`. Serve the frontend with a local static server on port 5500 (for example `npx serve -l 5500 .`). On localhost, the frontend automatically uses the local API; the GitHub Pages site uses the deployed Render API.
 
 ## Deploy
 
@@ -33,7 +33,7 @@ GitHub Pages can host the frontend but cannot run `server.js`. This repository i
 1. In Render, choose **New > Blueprint**, connect this repository, and let Render load `render.yaml`.
 2. Enter the requested Supabase URL, publishable key, secret key, and rotated SMTP credential in Render's environment prompt. Do not put them in GitHub.
 3. Deploy and verify `https://YOUR-API/health` returns `{ "ok": true, ... }`.
-4. Set `window.ECV_API_BASE` in `auth-v2.js` to the deployed API URL and push the frontend change.
+4. The frontend is configured to use `https://ecv-student-api.onrender.com` outside localhost.
 5. Add the GitHub Pages URL to Supabase Authentication > URL Configuration (Site URL and Redirect URLs).
 
 `APP_URL` accepts a comma-separated list of allowed frontend origins. The API also allows `http://localhost:5500` and `http://127.0.0.1:5500` for local testing.

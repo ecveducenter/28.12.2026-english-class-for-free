@@ -2,7 +2,12 @@
  * Configure ECV_API_BASE with your deployed backend URL.
  * No SMTP credentials or Supabase service-role key belong in this file.
  */
-window.ECV_API_BASE = window.ECV_API_BASE || 'http://localhost:3000';
+const localHosts = new Set(['localhost', '127.0.0.1']);
+window.ECV_API_BASE = window.ECV_API_BASE || (
+  localHosts.has(window.location.hostname)
+    ? 'http://localhost:3000'
+    : 'https://ecv-student-api.onrender.com'
+);
 
 (() => {
   const TOKEN_KEY = 'ecv_access_token_v2';
