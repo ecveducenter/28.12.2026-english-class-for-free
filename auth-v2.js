@@ -14,6 +14,54 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
   const PROFILE_KEY = 'ecv_student_profile_v2';
   let currentProfile = null;
 
+  const padNumber = value => String(value).padStart(2, '0');
+
+  function getBirthDate(prefix) {
+    const day = document.getElementById(`${prefix}BirthDay`)?.value;
+    const month = document.getElementById(`${prefix}BirthMonth`)?.value;
+    const year = document.getElementById(`${prefix}BirthYear`)?.value;
+    if (!day || !month || !year) return '';
+    return `${year}-${padNumber(month)}-${padNumber(day)}`;
+  }
+
+  function setBirthDate(prefix, dob) {
+    const daySelect = document.getElementById(`${prefix}BirthDay`);
+    const monthSelect = document.getElementById(`${prefix}BirthMonth`);
+    const yearSelect = document.getElementById(`${prefix}BirthYear`);
+    if (!daySelect || !monthSelect || !yearSelect) return;
+
+    const [year = '', month = '', day = ''] = String(dob || '').split('-');
+    daySelect.value = day ? String(Number(day)) : '';
+    monthSelect.value = month ? String(Number(month)) : '';
+    yearSelect.value = year;
+  }
+
+  function initBirthSelect(prefix) {
+    const daySelect = document.getElementById(`${prefix}BirthDay`);
+    const monthSelect = document.getElementById(`${prefix}BirthMonth`);
+    const yearSelect = document.getElementById(`${prefix}BirthYear`);
+    if (!daySelect || !monthSelect || !yearSelect) return;
+
+    for (let day = 1; day <= 31; day++) {
+      daySelect.insertAdjacentHTML('beforeend', `<option value="${day}">${day}</option>`);
+    }
+    for (let month = 1; month <= 12; month++) {
+      monthSelect.insertAdjacentHTML('beforeend', `<option value="${month}">Tháng ${month}</option>`);
+    }
+    const currentYear = new Date().getFullYear();
+    for (let year = currentYear; year >= currentYear - 100; year--) {
+      yearSelect.insertAdjacentHTML('beforeend', `<option value="${year}">${year}</option>`);
+    }
+
+    [daySelect, monthSelect, yearSelect].forEach(select => {
+      select.addEventListener('change', () => {
+        const dob = getBirthDate(prefix);
+        const hidden = document.getElementById(`${prefix === 'register' ? 'registerDob' : 'profileDob'}`);
+        if (hidden) hidden.value = dob;
+      });
+    });
+  }
+
   const api = async (path, options = {}) => {
     const token = localStorage.getItem(TOKEN_KEY);
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
@@ -71,6 +119,8 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
   };
 
   window.ecvInitAuth = async function () {
+    initBirthSelect('register');
+    initBirthSelect('profile');
     document.getElementById('authLoginTab')?.addEventListener('click', () => switchTab('login'));
     document.getElementById('authRegisterTab')?.addEventListener('click', () => switchTab('register'));
     document.querySelectorAll('[data-password-target]').forEach(button => {
@@ -92,7 +142,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
         name: document.getElementById('registerName').value.trim(),
         email: document.getElementById('registerEmail').value.trim().toLowerCase(),
         phone: document.getElementById('registerPhone').value.trim(),
-        dob: document.getElementById('registerDob').value,
+        dob: getBirthDate('register'),
         level: document.getElementById('registerLevel').value,
         organization: document.getElementById('registerOrganization').value.trim(),
         goal: document.getElementById('registerGoal').value.trim(),
@@ -162,7 +212,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
           body: JSON.stringify({
             name: document.getElementById('profileName').value.trim(),
             phone: document.getElementById('profilePhone').value.trim(),
-            dob: document.getElementById('profileDob').value,
+            dob: getBirthDate('profile'),
             level: document.getElementById('profileLevel').value,
             organization: document.getElementById('profileOrganization').value.trim(),
             goal: document.getElementById('profileGoal').value.trim()
@@ -223,6 +273,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
       document.getElementById('profileName').value = profile.name || '';
       document.getElementById('profilePhone').value = profile.phone || '';
       document.getElementById('profileDob').value = profile.dob || '';
+      setBirthDate('profile', profile.dob || '');
       document.getElementById('profileLevel').value = profile.level || 'Mới bắt đầu';
       document.getElementById('profileOrganization').value = profile.organization || '';
       document.getElementById('profileGoal').value = profile.goal || '';

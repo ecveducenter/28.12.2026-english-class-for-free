@@ -601,7 +601,7 @@ app.post('/api/class-registration', async (req, res) => {
           <p>Họ tên: ${escapeHtml(registration.name)}</p>
           <p>Email: ${escapeHtml(registration.email)}</p>
           <p>Điện thoại: ${escapeHtml(registration.phone)}</p>
-          <p>Trình độ: ${escapeHtml(registration.level)}</p>
+          <p>Trình độ ngoại ngữ: ${escapeHtml(registration.level)}</p>
           <p>Mục tiêu: ${escapeHtml(registration.goal)}</p>
         `
       }),
