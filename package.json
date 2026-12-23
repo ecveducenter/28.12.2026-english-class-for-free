@@ -1,16 +1,24 @@
+
 {
   "name": "ecv-student-registration",
   "version": "1.0.0",
   "private": true,
-  "description": "ECV Edu Center student registration API",
+  "description": "ECV Edu Center - Student Registration and English Class API",
   "main": "server.js",
+  "type": "commonjs",
+
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "check": "node --check server.js",
+    "install:clean": "npm install"
   },
+
   "engines": {
-    "node": ">=20"
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
   },
+
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
     "cors": "^2.8.5",
@@ -20,16 +28,29 @@
     "helmet": "^8.0.0",
     "nodemailer": "^6.10.0"
   },
+
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ecveducenter/28.12.2026-english-class-for-free.git"
   },
-  "keywords": [],
-  "author": "",
+
+  "keywords": [
+    "ecv",
+    "ecv-edu-center",
+    "english-class",
+    "student-registration",
+    "online-education",
+    "supabase",
+    "express",
+    "render"
+  ],
+
+  "author": "ECV Edu Center",
   "license": "ISC",
-  "type": "commonjs",
+
   "bugs": {
     "url": "https://github.com/ecveducenter/28.12.2026-english-class-for-free/issues"
   },
+
   "homepage": "https://github.com/ecveducenter/28.12.2026-english-class-for-free#readme"
 }

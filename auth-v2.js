@@ -159,8 +159,12 @@ window.ECV_API_BASE = window.ECV_API_BASE || 'http://localhost:3000';
         });
         showApp(result.profile);
         if (message) {
-          message.textContent = 'Đã cập nhật hồ sơ học viên.';
-          message.className = 'min-h-5 text-xs font-semibold text-center text-brand-green';
+          message.textContent = result.emailSent
+            ? 'Đã cập nhật hồ sơ học viên.'
+            : 'Đã lưu hồ sơ nhưng chưa gửi được email thông báo.';
+          message.className = result.emailSent
+            ? 'min-h-5 text-xs font-semibold text-center text-brand-green'
+            : 'min-h-5 text-xs font-semibold text-center text-amber-700';
         }
       } catch (error) {
         if (message) {

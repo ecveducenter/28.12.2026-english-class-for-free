@@ -15,3 +15,17 @@ create table if not exists public.student_profiles (
 
 alter table public.student_profiles enable row level security;
 -- No public policies are created. Only the backend service-role key accesses this table.
+
+create table if not exists public.class_registrations (
+  id uuid primary key default gen_random_uuid(),
+  name text not null,
+  email text not null,
+  phone text not null,
+  level text not null,
+  goal text not null,
+  consent boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.class_registrations enable row level security;
+-- No public policies are created. Only the backend service-role key accesses this table.

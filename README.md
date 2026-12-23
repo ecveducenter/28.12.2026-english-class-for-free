@@ -5,7 +5,7 @@ The existing 90-minute lesson slide deck is kept in `index.html`. Student accoun
 ## Set up Supabase
 
 1. Create a Supabase project.
-2. Run `supabase-schema.sql` in the Supabase SQL Editor.
+2. Run `supabase-schema.sql` in the Supabase SQL Editor. It creates the student profile and free-class registration tables.
 3. In Project Settings > API, copy the project URL, anon/public key, and service-role key.
 4. Keep the service-role key private. It must only be configured on the backend, never in frontend files or GitHub.
 
@@ -43,6 +43,7 @@ GitHub Pages can host the frontend but cannot run `server.js`. Deploy the API to
 
 - Registration requires consent and a password of at least 8 characters.
 - Login, profile reads/updates, and password-reset email requests are handled by the API and Supabase.
+- `POST /api/class-registration` stores free-class registration requests in `class_registrations`; the current slide-deck page does not yet include a form that calls this endpoint.
 - The new auth flow stores only the Supabase access token and profile, not passwords or a student directory; the API verifies the token before returning or updating a profile.
 - Existing accounts stored in the old browser-only localStorage are not migrated. Students need to register again; passwords are never migrated or sent by email.
 - Password recovery sends a Supabase reset link. A dedicated page to accept a new password after opening the link should be added before enabling password recovery in production.
