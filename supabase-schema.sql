@@ -14,6 +14,7 @@ create table if not exists public.student_profiles (
 );
 
 alter table public.student_profiles enable row level security;
+grant all on table public.student_profiles to service_role;
 -- No public policies are created. Only the backend service-role key accesses this table.
 
 create table if not exists public.class_registrations (
@@ -28,4 +29,5 @@ create table if not exists public.class_registrations (
 );
 
 alter table public.class_registrations enable row level security;
+grant all on table public.class_registrations to service_role;
 -- No public policies are created. Only the backend service-role key accesses this table.

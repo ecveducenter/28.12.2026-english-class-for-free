@@ -11,7 +11,7 @@ The existing 90-minute lesson slide deck is kept in `index.html`. Student accoun
 
 ## Configure email
 
-For Gmail SMTP, enable 2-Step Verification and create an App Password. Use the App Password as `SMTP_PASS`, not the normal Gmail password. Set `SMTP_USER` to the sender address and `ADMIN_EMAIL` to the inbox that receives registration notifications.
+The API sends registration notifications to `ADMIN_EMAIL`; it does not email student passwords. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, and `SMTP_USER` using the sender mailbox provider's SMTP settings. For the ECV mailbox, use `ecv.edu.vn`, port `465`, TLS enabled, and `contact@ecv.edu.vn` as the sender. Set `ADMIN_EMAIL` to the inbox receiving notifications (for example, `ecveducenter@gmail.com`). Put the current mailbox SMTP credential in the ignored `.env` file or the backend host's environment only.
 
 ## Run locally
 
@@ -32,7 +32,7 @@ GitHub Pages can host the frontend but cannot run `server.js`. Deploy the API to
 
 1. Push the project to GitHub. Do not commit `.env`.
 2. Create a Render Web Service from the repository. Use `npm install` as the build command and `npm start` as the start command.
-3. Configure all variables from `.env.example` in the host's environment. `APP_URL` must be the published frontend URL (including the repository path when using GitHub Pages).
+3. Configure all variables from `.env.example` in the host's environment. `APP_URL` must be the published frontend URL (including the repository path when using GitHub Pages). Set the rotated SMTP credential and Supabase secret only in the host's environment, not in GitHub.
 4. Deploy and verify `https://YOUR-API/health` returns `{ "ok": true, ... }`.
 5. Set `window.ECV_API_BASE` in `auth-v2.js` to the deployed API URL and redeploy the frontend.
 6. Enable GitHub Pages for the repository and add its URL to Supabase Authentication > URL Configuration (Site URL and Redirect URLs). Also set the same frontend origin in the backend's `APP_URL`.
