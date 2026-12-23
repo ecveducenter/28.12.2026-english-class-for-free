@@ -1,0 +1,17 @@
+-- Run this SQL in Supabase Dashboard > SQL Editor.
+create table if not exists public.student_profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  email text not null unique,
+  name text not null,
+  phone text not null,
+  dob date not null,
+  level text not null,
+  organization text not null,
+  goal text not null,
+  consent boolean not null default false,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+alter table public.student_profiles enable row level security;
+-- No public policies are created. Only the backend service-role key accesses this table.

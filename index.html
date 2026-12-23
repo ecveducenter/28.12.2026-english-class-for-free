@@ -270,7 +270,7 @@
           <label class="block">
             <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu</span>
             <div class="password-wrap">
-              <input id="registerPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
+              <input id="registerPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="8" placeholder="Tối thiểu 8 ký tự">
               <button type="button" class="password-toggle" data-password-target="registerPassword" title="Hiện mật khẩu" aria-label="Hiện mật khẩu">
                 <i class="fa-solid fa-eye text-xs"></i>
               </button>
@@ -296,21 +296,8 @@
             <span class="block mb-1.5 text-xs font-bold text-brand-ink">Email đã đăng ký</span>
             <input id="resetEmail" class="auth-field" type="email" autocomplete="email" required placeholder="name@gmail.com">
           </label>
-          <label class="block">
-            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Số điện thoại đã đăng ký</span>
-            <input id="resetPhone" class="auth-field" type="tel" autocomplete="tel" required placeholder="0xxxxxxxxx">
-          </label>
-          <label class="block">
-            <span class="block mb-1.5 text-xs font-bold text-brand-ink">Mật khẩu mới</span>
-            <div class="password-wrap">
-              <input id="resetPassword" class="auth-field" type="password" autocomplete="new-password" required minlength="6" placeholder="Tối thiểu 6 ký tự">
-              <button type="button" class="password-toggle" data-password-target="resetPassword" title="Hiện mật khẩu" aria-label="Hiện mật khẩu">
-                <i class="fa-solid fa-eye text-xs"></i>
-              </button>
-            </div>
-          </label>
           <button type="submit" class="w-full rounded-xl bg-brand-orange hover:bg-orange-700 text-white py-3 text-sm font-bold transition">
-            <i class="fa-solid fa-key mr-2"></i>Đặt lại mật khẩu
+            <i class="fa-solid fa-envelope mr-2"></i>Gửi liên kết đặt lại mật khẩu
           </button>
         </form>
 
@@ -2145,8 +2132,7 @@
     function bootApp() {
       slides = Array.from(document.querySelectorAll('#stage .slide'));
       const steps = [
-        ecvInitAuth,
-        ecvAutoSendUnsyncedRegistrations,
+        window.ecvInitAuth,
         loadBoards,
         renderSlideIndex,
         renderTopics,
@@ -2168,5 +2154,6 @@
       bootApp();
     }
   </script>
+  <script src="./auth-v2.js"></script>
 </body>
 </html>
