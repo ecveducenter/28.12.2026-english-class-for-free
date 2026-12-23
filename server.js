@@ -417,13 +417,35 @@ app.post('/api/login', async (req, res) => {
       });
     }
 
-    const { data: row, error: profileError } =
+    let { data: row, error: profileError } =
       await admin.from('student_profiles')
         .select('*')
         .eq('id', data.user.id)
-        .single();
+        .maybeSingle();
 
     if (profileError) throw profileError;
+
+    if (!row) {
+      const fallbackName = clean(data.user.user_metadata?.name);
+      const { data: createdRow, error: createProfileError } =
+        await admin.from('student_profiles')
+          .insert({
+            id: data.user.id,
+            email,
+            name: fallbackName || 'Học viên ECV',
+            phone: '',
+            dob: '1900-01-01',
+            level: 'Mới bắt đầu',
+            organization: '',
+            goal: '',
+            consent: true
+          })
+          .select()
+          .single();
+
+      if (createProfileError) throw createProfileError;
+      row = createdRow;
+    }
 
     return res.json({
       accessToken: data.session.access_token,

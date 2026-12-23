@@ -66,7 +66,12 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
     const token = localStorage.getItem(TOKEN_KEY);
     const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
     if (token) headers.Authorization = `Bearer ${token}`;
-    const response = await fetch(`${window.ECV_API_BASE}${path}`, { ...options, headers });
+    let response;
+    try {
+      response = await fetch(`${window.ECV_API_BASE}${path}`, { ...options, headers });
+    } catch (_) {
+      throw new Error('Không thể kết nối máy chủ. Kiểm tra mạng hoặc thử lại sau.');
+    }
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || 'Không thể kết nối máy chủ. Vui lòng thử lại.');
     return data;
@@ -76,7 +81,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
     const el = document.getElementById('authMessage');
     if (!el) return;
     el.textContent = message;
-    el.className = `mt-3 min-h-5 text-center text-xs font-semibold ${isError ? 'text-red-600' : 'text-brand-green'}`;
+    el.className = `mt-3 min-h-5 text-center text-xs font-semibold ${isError ? 'text-red-600' : 'text-ecv-green'}`;
   };
 
   const switchTab = tab => {
@@ -86,8 +91,8 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
     document.getElementById('resetForm')?.classList.add('hidden');
     const loginTab = document.getElementById('authLoginTab');
     const registerTab = document.getElementById('authRegisterTab');
-    if (loginTab) loginTab.className = login ? 'rounded-lg py-2 text-sm font-bold bg-white text-brand-green shadow-sm' : 'rounded-lg py-2 text-sm font-bold text-brand-muted';
-    if (registerTab) registerTab.className = !login ? 'rounded-lg py-2 text-sm font-bold bg-white text-brand-green shadow-sm' : 'rounded-lg py-2 text-sm font-bold text-brand-muted';
+    if (loginTab) loginTab.className = login ? 'rounded-lg py-2 text-sm font-bold bg-white text-ecv-greenDark shadow-sm' : 'rounded-lg py-2 text-sm font-bold text-gray-600';
+    if (registerTab) registerTab.className = !login ? 'rounded-lg py-2 text-sm font-bold bg-white text-ecv-greenDark shadow-sm' : 'rounded-lg py-2 text-sm font-bold text-gray-600';
     setMessage('');
   };
 
@@ -132,6 +137,12 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
     });
     document.getElementById('forgotPasswordBtn')?.addEventListener('click', openReset);
     document.getElementById('closeResetBtn')?.addEventListener('click', () => switchTab('login'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        closeAccountMenu();
+        window.closeStudentProfile();
+      }
+    });
 
     document.getElementById('registerForm')?.addEventListener('submit', async event => {
       event.preventDefault();
@@ -172,6 +183,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
       event.preventDefault();
       const submit = event.currentTarget.querySelector('[type="submit"]');
       if (submit) submit.disabled = true;
+      setMessage('Đang đăng nhập...', false);
       try {
         const result = await api('/api/login', {
           method: 'POST',
@@ -182,6 +194,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
         });
         localStorage.setItem(TOKEN_KEY, result.accessToken);
         showApp(result.profile);
+        setMessage('');
       } catch (error) {
         setMessage(error.message || 'Email hoặc mật khẩu không chính xác.');
       } finally {
@@ -191,6 +204,8 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
 
     document.getElementById('resetForm')?.addEventListener('submit', async event => {
       event.preventDefault();
+      const submit = event.currentTarget.querySelector('[type="submit"]');
+      if (submit) submit.disabled = true;
       try {
         await api('/api/password-reset', {
           method: 'POST',
@@ -200,6 +215,8 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
         setMessage('Nếu email tồn tại, liên kết đặt lại mật khẩu sẽ được gửi. Vui lòng kiểm tra hộp thư và Spam.', false);
       } catch (error) {
         setMessage(error.message);
+      } finally {
+        if (submit) submit.disabled = false;
       }
     });
 
@@ -224,7 +241,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
             ? 'Đã cập nhật hồ sơ học viên.'
             : 'Đã lưu hồ sơ nhưng chưa gửi được email thông báo.';
           message.className = result.emailSent
-            ? 'min-h-5 text-xs font-semibold text-center text-brand-green'
+            ? 'min-h-5 text-xs font-semibold text-center text-ecv-green'
             : 'min-h-5 text-xs font-semibold text-center text-amber-700';
         }
       } catch (error) {
@@ -291,10 +308,13 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
   window.logoutStudent = function () {
     clearSession();
     window.closeStudentProfile();
-    document.getElementById('accountName').textContent = 'Tài khoản';
-    document.getElementById('menuStudentName').textContent = 'Chưa đăng nhập';
-    document.getElementById('menuStudentEmail').textContent = 'Học viên ECV Edu Center';
-    document.getElementById('authScreen').classList.remove('hidden');
+    const accountName = document.getElementById('accountName');
+    const menuName = document.getElementById('menuStudentName');
+    const menuEmail = document.getElementById('menuStudentEmail');
+    if (accountName) accountName.textContent = 'Tài khoản';
+    if (menuName) menuName.textContent = 'Chưa đăng nhập';
+    if (menuEmail) menuEmail.textContent = 'Học viên ECV Edu Center';
+    document.getElementById('authScreen')?.classList.remove('hidden');
     switchTab('login');
   };
   window.showAuthScreen = function () {

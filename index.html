@@ -134,6 +134,9 @@
           <button type="submit" class="w-full rounded-xl bg-ecv-green hover:bg-ecv-greenDark text-white py-3 text-sm font-bold transition">
             <i class="fa-solid fa-arrow-right-to-bracket mr-2"></i>Đăng nhập
           </button>
+          <button id="forgotPasswordBtn" type="button" class="w-full text-xs font-bold text-ecv-greenDark hover:text-ecv-orangeDark transition">
+            Quên mật khẩu?
+          </button>
         </form>
 
         <form id="registerForm" class="space-y-3 hidden">
@@ -302,6 +305,28 @@
         <button id="speedSlowBtn" onclick="setSpeechRate(0.75)" class="text-xs font-bold px-2.5 py-1 rounded-full text-white/90 hover:bg-white/20 transition">
           0.75x
         </button>
+      </div>
+
+      <div class="relative">
+        <button type="button" onclick="toggleAccountMenu()" class="flex items-center gap-2 max-w-[190px] rounded-full bg-white/15 hover:bg-white/20 px-3 py-2 border border-white/25 text-white transition">
+          <i class="fa-solid fa-circle-user text-ecv-orangeLight"></i>
+          <span id="accountName" class="text-xs font-bold truncate">Tài khoản</span>
+        </button>
+        <div id="accountMenu" class="hidden absolute right-0 mt-2 w-64 rounded-2xl border border-gray-200 bg-white p-2 shadow-xl z-50 text-gray-800">
+          <div class="px-3 py-2 border-b border-gray-100 mb-1">
+            <p id="menuStudentName" class="font-bold text-sm truncate">Chưa đăng nhập</p>
+            <p id="menuStudentEmail" class="text-xs text-gray-500 truncate">Học viên ECV Edu Center</p>
+          </div>
+          <button type="button" onclick="openStudentProfile(); closeAccountMenu()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-ecv-greenLight text-sm">
+            <i class="fa-solid fa-id-card mr-2 text-ecv-green"></i>Hồ sơ học viên
+          </button>
+          <button type="button" onclick="showAuthScreen()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-amber-50 text-sm">
+            <i class="fa-solid fa-right-left mr-2 text-ecv-orangeDark"></i>Đổi tài khoản
+          </button>
+          <button type="button" onclick="logoutStudent()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-red-50 text-sm text-red-600">
+            <i class="fa-solid fa-right-from-bracket mr-2"></i>Đăng xuất
+          </button>
+        </div>
       </div>
     </div>
 
@@ -700,6 +725,61 @@
     </section>
 
   </main>
+
+  <!-- STUDENT PROFILE DRAWER -->
+  <div id="profileBackdrop" class="hidden fixed inset-0 z-[110] bg-black/30" onclick="closeStudentProfile()"></div>
+  <aside id="profilePanel" class="fixed right-0 top-0 z-[120] h-full w-full max-w-md translate-x-full bg-white shadow-2xl transition-transform duration-300 overflow-y-auto">
+    <div class="sticky top-0 z-10 flex items-center justify-between px-5 py-4 border-b border-gray-200 bg-white">
+      <div>
+        <h2 class="font-extrabold text-gray-900">Hồ sơ học viên</h2>
+        <p id="profileAccountEmail" class="text-xs text-gray-500"></p>
+      </div>
+      <button type="button" onclick="closeStudentProfile()" class="w-9 h-9 rounded-lg border border-gray-300 text-gray-600 hover:bg-gray-100" aria-label="Đóng hồ sơ">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <form id="profileForm" class="p-5 space-y-4">
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-gray-800">Họ và tên</span>
+        <input id="profileName" class="auth-field" type="text" autocomplete="name" required minlength="2">
+      </label>
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-gray-800">Số điện thoại</span>
+        <input id="profilePhone" class="auth-field" type="tel" autocomplete="tel" required>
+      </label>
+      <div>
+        <span class="block mb-1.5 text-xs font-bold text-gray-800">Ngày sinh</span>
+        <div class="grid grid-cols-3 gap-2">
+          <select id="profileBirthDay" class="auth-field" required><option value="">Ngày</option></select>
+          <select id="profileBirthMonth" class="auth-field" required><option value="">Tháng</option></select>
+          <select id="profileBirthYear" class="auth-field" required><option value="">Năm</option></select>
+        </div>
+        <input id="profileDob" type="hidden">
+      </div>
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-gray-800">Trình độ ngoại ngữ</span>
+        <select id="profileLevel" class="auth-field" required>
+          <option>Mới bắt đầu</option>
+          <option>Sơ cấp (A1-A2)</option>
+          <option>Trung cấp (B1-B2)</option>
+          <option>Trung cao cấp (C1)</option>
+          <option>Cao cấp (C2)</option>
+        </select>
+      </label>
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-gray-800">Trường / Nơi làm việc</span>
+        <input id="profileOrganization" class="auth-field" type="text" required>
+      </label>
+      <label class="block">
+        <span class="block mb-1.5 text-xs font-bold text-gray-800">Mục tiêu học tiếng Anh</span>
+        <textarea id="profileGoal" class="auth-field min-h-24 resize-y" required></textarea>
+      </label>
+      <button type="submit" class="w-full rounded-xl bg-ecv-green hover:bg-ecv-greenDark text-white py-3 text-sm font-bold transition">
+        Lưu hồ sơ
+      </button>
+      <p id="profileMessage" class="min-h-5 text-xs font-semibold text-center"></p>
+    </form>
+  </aside>
 
   <!-- FOOTER -->
   <footer class="bg-white border-t border-gray-200 py-5 mt-8">
@@ -1371,5 +1451,12 @@
     });
   </script>
   <script src="./auth-v2.js"></script>
+  <script>
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => window.ecvInitAuth());
+    } else {
+      window.ecvInitAuth();
+    }
+  </script>
 </body>
 </html>

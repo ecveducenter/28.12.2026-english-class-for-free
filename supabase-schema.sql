@@ -13,6 +13,14 @@ create table if not exists public.student_profiles (
   updated_at timestamptz not null default now()
 );
 
+alter table public.student_profiles
+  alter column name set default 'Học viên ECV',
+  alter column phone set default '',
+  alter column dob set default '1900-01-01',
+  alter column level set default 'Mới bắt đầu',
+  alter column organization set default '',
+  alter column goal set default '';
+
 alter table public.student_profiles enable row level security;
 grant all on table public.student_profiles to service_role;
 -- No public policies are created. Only the backend service-role key accesses this table.
