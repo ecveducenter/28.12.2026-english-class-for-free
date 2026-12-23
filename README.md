@@ -11,9 +11,9 @@ The existing 90-minute lesson slide deck is kept in `index.html`. Student accoun
 
 ## Configure email
 
-The API sends registration notifications to `ADMIN_EMAIL`; it does not email student passwords. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, and `SMTP_USER` using the sender mailbox provider's SMTP settings. For the ECV mailbox, use `ecv.edu.vn`, port `465`, TLS enabled, and `contact@ecv.edu.vn` as the sender. Set `ADMIN_EMAIL` to the inbox receiving notifications (for example, `ecveducenter@gmail.com`). Put the current mailbox SMTP credential in the ignored `.env` file or the backend host's environment only.
+The API sends registration notifications to `ADMIN_EMAIL`; it does not email student passwords. On Render, use Resend over HTTPS: verify `ecv.edu.vn` in Resend, publish the DNS records Resend provides, then set `RESEND_API_KEY` and `EMAIL_FROM` in Render. Use `ECV Edu Center <contact@ecv.edu.vn>` as the sender and `ecveducenter@gmail.com` as `ADMIN_EMAIL`. Keep the API key only in Render or the ignored local `.env`, never in Git or chat.
 
-On startup, the API verifies its SMTP connection and reports the result in the service logs. If a registration email fails, check those logs for the SMTP error code and response.
+The API can fall back to SMTP when `RESEND_API_KEY` is not set. If a registration email fails, check the service logs for the provider error code and response.
 
 ## Run locally
 

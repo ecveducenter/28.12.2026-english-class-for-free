@@ -13,10 +13,6 @@ const required = [
   'SUPABASE_PUBLISHABLE_KEY',
   'SUPABASE_SECRET_KEY',
   'APP_URL',
-  'SMTP_HOST',
-  'SMTP_PORT',
-  'SMTP_USER',
-  'SMTP_PASS',
   'ADMIN_EMAIL'
 ];
 
@@ -24,6 +20,18 @@ const missing = required.filter(key => !process.env[key]);
 
 if (missing.length) {
   console.error('Missing environment variables:', missing.join(', '));
+  process.exit(1);
+}
+
+const smtpConfigured = [
+  'SMTP_HOST',
+  'SMTP_PORT',
+  'SMTP_USER',
+  'SMTP_PASS'
+].every(key => process.env[key]);
+
+if (!process.env.RESEND_API_KEY && !smtpConfigured) {
+  console.error('Configure RESEND_API_KEY or all SMTP_* settings.');
   process.exit(1);
 }
 
@@ -95,18 +103,20 @@ const publicClient = createClient(
   }
 );
 
-const mailer = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  port: Number(process.env.SMTP_PORT),
-  secure: process.env.SMTP_SECURE === 'true',
-  auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS
-  },
-  connectionTimeout: 15000,
-  greetingTimeout: 15000,
-  socketTimeout: 20000
-});
+const mailer = smtpConfigured
+  ? nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: Number(process.env.SMTP_PORT),
+      secure: process.env.SMTP_SECURE === 'true',
+      auth: {
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
+      },
+      connectionTimeout: 15000,
+      greetingTimeout: 15000,
+      socketTimeout: 20000
+    })
+  : null;
 
 const clean = value =>
   typeof value === 'string' ? value.trim() : '';
@@ -148,6 +158,36 @@ function safeProfile(row) {
 }
 
 async function sendMail({ to, subject, text, html }) {
+  if (process.env.RESEND_API_KEY) {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM || 'ECV Edu Center <contact@ecv.edu.vn>',
+        to: [to],
+        subject,
+        text,
+        html
+      })
+    });
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      const message = result?.message || result?.error ||
+        `Email API returned HTTP ${response.status}`;
+      const error = new Error(String(message).slice(0, 200));
+      error.code = 'RESEND_API_ERROR';
+      error.responseCode = response.status;
+      error.command = 'HTTPS POST';
+      throw error;
+    }
+
+    return result;
+  }
+
   return mailer.sendMail({
     from: `ECV Edu Center <${process.env.SMTP_USER}>`,
     to,
@@ -171,9 +211,11 @@ function logMailFailure(context, error) {
   });
 }
 
-mailer.verify()
-  .then(() => console.info('SMTP connection verified'))
-  .catch(error => logMailFailure('SMTP verification failed', error));
+if (!process.env.RESEND_API_KEY && mailer) {
+  mailer.verify()
+    .then(() => console.info('SMTP connection verified'))
+    .catch(error => logMailFailure('SMTP verification failed', error));
+}
 
 async function getUser(req) {
   const token = (req.headers.authorization || '')

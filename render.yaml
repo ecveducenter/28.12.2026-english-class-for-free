@@ -25,5 +25,9 @@ services:
         value: contact@ecv.edu.vn
       - key: SMTP_PASS
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        value: "ECV Edu Center <contact@ecv.edu.vn>"
       - key: ADMIN_EMAIL
         value: ecveducenter@gmail.com
