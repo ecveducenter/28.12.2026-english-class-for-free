@@ -57,6 +57,10 @@
       border-color: #2E7D32;
       box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
     }
+    .auth-date-field {
+      padding: 0.65rem 0.2rem;
+      font-size: 0.75rem;
+    }
     .password-wrap { position: relative; }
     .password-wrap .auth-field { padding-right: 3rem; }
     .password-toggle {
@@ -69,7 +73,7 @@
       border-radius: 0.5rem;
       color: #4b5563;
     }
-    .auth-register-card { max-width: 48rem; }
+    #authCard.auth-register-card { max-width: 48rem; }
 
     /* 3D Flashcard Flip Animation */
     .perspective-1000 { perspective: 1000px; }
@@ -157,9 +161,9 @@
           <div>
             <span class="block mb-1.5 text-xs font-bold text-gray-800">Ngày sinh</span>
             <div class="grid grid-cols-3 gap-2">
-              <select id="registerBirthDay" class="auth-field" required><option value="">Ngày</option></select>
-              <select id="registerBirthMonth" class="auth-field" required><option value="">Tháng</option></select>
-              <select id="registerBirthYear" class="auth-field" required><option value="">Năm</option></select>
+              <select id="registerBirthDay" class="auth-field auth-date-field" required><option value="">Ngày</option></select>
+              <select id="registerBirthMonth" class="auth-field auth-date-field" required><option value="">Tháng</option></select>
+              <select id="registerBirthYear" class="auth-field auth-date-field" required><option value="">Năm</option></select>
             </div>
           </div>
           <input id="registerDob" type="hidden" required>
