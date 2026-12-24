@@ -86,6 +86,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
 
   const switchTab = tab => {
     const login = tab === 'login';
+    document.getElementById('authCard')?.classList.toggle('auth-register-card', !login);
     document.getElementById('loginForm')?.classList.toggle('hidden', !login);
     document.getElementById('registerForm')?.classList.toggle('hidden', login);
     document.getElementById('resetForm')?.classList.add('hidden');
@@ -98,6 +99,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
 
   const showApp = profile => {
     currentProfile = profile;
+    window.setLearningUser?.(profile);
     localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
     document.getElementById('authScreen')?.classList.add('hidden');
     const name = profile.name || profile.email || 'Học viên';
@@ -141,6 +143,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
       if (event.key === 'Escape') {
         closeAccountMenu();
         window.closeStudentProfile();
+        window.closeLearningDashboard?.();
       }
     });
 
@@ -167,11 +170,12 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
         document.getElementById('registerForm').reset();
         const adminEmailSent = result.adminEmailSent ?? result.emailSent;
         const studentEmailSent = result.studentEmailSent ?? result.emailSent;
-        const messages = [adminEmailSent
-          ? 'ECV đã nhận thông báo đăng ký.'
-          : 'Tài khoản đã tạo nhưng email thông báo cho ECV chưa gửi được.'];
+        const messages = [
+          'Chúc Mừng Bạn Tạo Tài Khoản Thành Công Tại ECV EDU CENTER. Chúc Bạn Học Một Ngày Vui Vẻ.'
+        ];
+        if (!adminEmailSent) messages.push('Email thông báo cho ECV chưa gửi được.');
         if (!studentEmailSent) messages.push('Email xác nhận cho bạn cũng chưa gửi được.');
-        alert(`Đăng ký thành công! ${messages.join(' ')}`);
+        alert(messages.join('\n'));
       } catch (error) {
         setMessage(error.message || 'Đăng ký chưa thành công.');
       } finally {
@@ -307,6 +311,7 @@ window.ECV_API_BASE = window.ECV_API_BASE || (
   };
   window.logoutStudent = function () {
     clearSession();
+    window.setLearningUser?.(null);
     window.closeStudentProfile();
     const accountName = document.getElementById('accountName');
     const menuName = document.getElementById('menuStudentName');
